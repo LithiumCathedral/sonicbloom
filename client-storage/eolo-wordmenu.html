@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="robots" content="noindex, nofollow" />
-<title>EOLO STUDIOS — Monochrome Modular Copy Menu &amp; Print Sheet</title>
+<title>EOLO STUDIOS — Monochrome Tri-Register Modular Copy Builder</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -44,7 +44,7 @@
   /* Top Control Bar */
   header {
     border-bottom: 1px solid var(--border-strong);
-    padding: 1.15rem 2rem;
+    padding: 1.1rem 2rem;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -72,7 +72,7 @@
   }
 
   .brand-sub {
-    font-size: 0.66rem;
+    font-size: 0.65rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--ink-secondary);
@@ -82,7 +82,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.45rem;
   }
 
   button {
@@ -90,10 +90,10 @@
     border: 1px solid var(--border-hairline);
     color: var(--ink-primary);
     font-family: var(--font-sans);
-    font-size: 0.66rem;
-    letter-spacing: 0.14em;
+    font-size: 0.64rem;
+    letter-spacing: 0.13em;
     text-transform: uppercase;
-    padding: 0.55rem 0.85rem;
+    padding: 0.5rem 0.78rem;
     cursor: pointer;
     transition: all 0.18s ease;
   }
@@ -143,7 +143,7 @@
     border: none;
     border-right: 1px solid var(--border-hairline);
     border-bottom: 2px solid transparent;
-    padding: 0.9rem 1.25rem;
+    padding: 0.85rem 1.25rem;
     text-align: left;
     display: flex;
     flex-direction: column;
@@ -164,7 +164,7 @@
 
   .studio-code {
     font-family: var(--font-mono);
-    font-size: 0.62rem;
+    font-size: 0.6rem;
     color: var(--ink-dim);
     letter-spacing: 0.12em;
   }
@@ -176,7 +176,7 @@
 
   .studio-name {
     font-family: var(--font-serif);
-    font-size: 1.08rem;
+    font-size: 1.06rem;
     font-weight: 500;
     letter-spacing: 0.04em;
     text-transform: none;
@@ -195,11 +195,11 @@
   .tab-btn {
     border: none;
     border-bottom: 2px solid transparent;
-    padding: 0.8rem 1.15rem;
+    padding: 0.78rem 1.1rem;
     color: var(--ink-secondary);
     white-space: nowrap;
-    font-size: 0.68rem;
-    letter-spacing: 0.16em;
+    font-size: 0.66rem;
+    letter-spacing: 0.15em;
     background: transparent;
   }
 
@@ -216,7 +216,7 @@
 
   .tab-count {
     font-family: var(--font-mono);
-    font-size: 0.62rem;
+    font-size: 0.6rem;
     color: var(--ink-dim);
     margin-left: 0.35rem;
   }
@@ -224,23 +224,23 @@
   /* Main Split Workspace */
   .workspace {
     display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
+    grid-template-columns: 1.2fr 0.8fr;
     flex: 1;
   }
 
-  @media (max-width: 1060px) {
+  @media (max-width: 1180px) {
     .workspace {
       grid-template-columns: 1fr;
     }
   }
 
-  /* Left Pane: Monochrome Modular Slot Menu */
+  /* Left Pane: 3-Column Monochrome Modular Slot Menu */
   .menu-pane {
-    padding: 2rem;
+    padding: 1.75rem 2rem;
     border-right: 1px solid var(--border-hairline);
     display: flex;
     flex-direction: column;
-    gap: 1.4rem;
+    gap: 1.35rem;
     background: var(--bg-canvas);
   }
 
@@ -249,30 +249,30 @@
     justify-content: space-between;
     align-items: baseline;
     border-bottom: 1px solid var(--border-strong);
-    padding-bottom: 0.85rem;
+    padding-bottom: 0.8rem;
     gap: 1rem;
   }
 
   .page-meta-bar h2 {
     font-family: var(--font-serif);
-    font-size: 1.55rem;
+    font-size: 1.5rem;
     font-weight: 500;
     letter-spacing: 0.02em;
   }
 
   .page-slug {
     font-family: var(--font-mono);
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     color: var(--ink-secondary);
   }
 
   .slot-card {
     border: 1px solid var(--border-hairline);
     background: var(--bg-surface);
-    padding: 1.15rem;
+    padding: 1.05rem;
     display: flex;
     flex-direction: column;
-    gap: 0.85rem;
+    gap: 0.8rem;
   }
 
   .slot-header {
@@ -280,31 +280,31 @@
     justify-content: space-between;
     align-items: center;
     border-bottom: 1px solid var(--border-hairline);
-    padding-bottom: 0.5rem;
+    padding-bottom: 0.45rem;
   }
 
   .slot-id {
     font-family: var(--font-mono);
-    font-size: 0.68rem;
+    font-size: 0.66rem;
     color: var(--ink-primary);
     font-weight: 500;
     letter-spacing: 0.08em;
   }
 
   .slot-label {
-    font-size: 0.68rem;
+    font-size: 0.66rem;
     text-transform: uppercase;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.15em;
     color: var(--ink-secondary);
   }
 
   .options-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.8rem;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.65rem;
   }
 
-  @media (max-width: 640px) {
+  @media (max-width: 780px) {
     .options-grid {
       grid-template-columns: 1fr;
     }
@@ -313,12 +313,12 @@
   .option-box {
     border: 1px solid var(--border-hairline);
     background: var(--bg-canvas);
-    padding: 0.95rem;
+    padding: 0.85rem;
     cursor: pointer;
     transition: border-color 0.18s ease, box-shadow 0.18s ease;
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.45rem;
   }
 
   .option-box:hover {
@@ -336,8 +336,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 0.62rem;
-    letter-spacing: 0.15em;
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--ink-dim);
   }
@@ -348,12 +348,13 @@
   }
 
   .radio-indicator {
-    width: 12px;
-    height: 12px;
+    width: 11px;
+    height: 11px;
     border: 1px solid var(--ink-dim);
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
   }
 
   .option-box.selected .radio-indicator {
@@ -362,38 +363,38 @@
 
   .option-box.selected .radio-indicator::after {
     content: "";
-    width: 6px;
-    height: 6px;
+    width: 5px;
+    height: 5px;
     background: var(--select-red);
   }
 
   .option-copy {
-    font-size: 0.86rem;
+    font-size: 0.82rem;
     color: var(--ink-primary);
-    line-height: 1.55;
+    line-height: 1.5;
   }
 
   .option-copy.is-heading {
     font-family: var(--font-serif);
-    font-size: 1.18rem;
+    font-size: 1.12rem;
     font-weight: 500;
-    line-height: 1.25;
+    line-height: 1.22;
   }
 
   .option-copy.is-cta {
-    font-size: 0.7rem;
-    letter-spacing: 0.15em;
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    padding-top: 0.2rem;
+    padding-top: 0.15rem;
   }
 
   .locked-block {
     background: var(--bg-canvas);
     border: 1px dashed var(--border-hairline);
-    padding: 0.95rem;
-    font-size: 0.82rem;
+    padding: 0.9rem;
+    font-size: 0.8rem;
     color: var(--ink-secondary);
-    line-height: 1.55;
+    line-height: 1.5;
     max-height: 260px;
     overflow-y: auto;
   }
@@ -403,7 +404,7 @@
   }
 
   .locked-block li {
-    padding: 0.3rem 0;
+    padding: 0.28rem 0;
     border-bottom: 1px solid #ECECEC;
   }
 
@@ -414,10 +415,10 @@
   /* Right Pane: Live Monochrome Preview */
   .preview-pane {
     background: var(--bg-muted);
-    padding: 2rem;
+    padding: 1.75rem;
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 0.9rem;
   }
 
   .preview-toolbar {
@@ -427,8 +428,8 @@
   }
 
   .preview-label {
-    font-size: 0.66rem;
-    letter-spacing: 0.18em;
+    font-size: 0.64rem;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--ink-secondary);
   }
@@ -439,8 +440,8 @@
   }
 
   .theme-switch button {
-    padding: 0.35rem 0.65rem;
-    font-size: 0.6rem;
+    padding: 0.32rem 0.6rem;
+    font-size: 0.58rem;
   }
 
   .theme-switch button.active {
@@ -461,23 +462,23 @@
   .browser-chrome {
     background: var(--bg-surface);
     border-bottom: 1px solid var(--border-hairline);
-    padding: 0.55rem 1rem;
+    padding: 0.5rem 0.9rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
     font-family: var(--font-mono);
-    font-size: 0.66rem;
+    font-size: 0.62rem;
     color: var(--ink-secondary);
   }
 
   .dots {
     display: flex;
-    gap: 0.35rem;
+    gap: 0.3rem;
   }
 
   .dots span {
-    width: 7px;
-    height: 7px;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
     border: 1px solid var(--ink-dim);
   }
@@ -489,7 +490,7 @@
     --p-border: #D8D8D8;
     background: var(--p-bg);
     color: var(--p-ink);
-    padding: 2.25rem 2rem;
+    padding: 2rem 1.75rem;
     flex: 1;
     display: flex;
     flex-direction: column;
@@ -509,17 +510,17 @@
     justify-content: space-between;
     align-items: center;
     border-bottom: 1px solid var(--p-border);
-    padding-bottom: 0.9rem;
-    margin-bottom: 2rem;
-    font-size: 0.62rem;
-    letter-spacing: 0.18em;
+    padding-bottom: 0.85rem;
+    margin-bottom: 1.75rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
   }
 
   .site-nav-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.9rem;
+    gap: 0.75rem;
     color: var(--p-muted);
   }
 
@@ -530,39 +531,39 @@
   }
 
   .site-hero {
-    max-width: 540px;
-    margin-bottom: 2rem;
+    max-width: 500px;
+    margin-bottom: 1.75rem;
   }
 
   .site-eyebrow {
-    font-size: 0.6rem;
-    letter-spacing: 0.22em;
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--p-muted);
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.65rem;
   }
 
   .site-h1 {
     font-family: var(--font-serif);
-    font-size: 2.25rem;
+    font-size: 2.1rem;
     font-weight: 500;
     line-height: 1.12;
-    margin-bottom: 1rem;
+    margin-bottom: 0.9rem;
   }
 
   .site-lead {
-    font-size: 0.9rem;
-    line-height: 1.65;
+    font-size: 0.88rem;
+    line-height: 1.62;
     color: var(--p-muted);
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.35rem;
   }
 
   .site-cta {
     display: inline-block;
     border: 1px solid var(--p-ink);
-    padding: 0.7rem 1.25rem;
-    font-size: 0.64rem;
-    letter-spacing: 0.18em;
+    padding: 0.65rem 1.15rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--p-ink);
   }
@@ -570,10 +571,10 @@
   .tri-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 1.1rem;
+    gap: 0.9rem;
     border-top: 1px solid var(--p-border);
-    padding-top: 1.4rem;
-    margin-bottom: 1.75rem;
+    padding-top: 1.25rem;
+    margin-bottom: 1.5rem;
   }
 
   @media (max-width: 680px) {
@@ -584,47 +585,47 @@
 
   .tri-card {
     border: 1px solid var(--p-border);
-    padding: 1rem;
+    padding: 0.85rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 0.75rem;
+    gap: 0.65rem;
   }
 
   .tri-card-num {
     font-family: var(--font-mono);
-    font-size: 0.6rem;
+    font-size: 0.58rem;
     color: var(--p-muted);
   }
 
   .tri-card-title {
     font-family: var(--font-serif);
-    font-size: 1.15rem;
+    font-size: 1.08rem;
     font-weight: 600;
-    margin: 0.25rem 0;
+    margin: 0.2rem 0;
   }
 
   .tri-card-desc {
-    font-size: 0.76rem;
-    line-height: 1.5;
+    font-size: 0.74rem;
+    line-height: 1.48;
     color: var(--p-muted);
   }
 
   .tri-card-link {
-    font-size: 0.6rem;
-    letter-spacing: 0.16em;
+    font-size: 0.58rem;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     border-top: 1px solid var(--p-border);
-    padding-top: 0.55rem;
+    padding-top: 0.45rem;
   }
 
   .process-strip {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
+    gap: 0.9rem;
     border-top: 1px solid var(--p-border);
-    padding-top: 1.25rem;
-    margin-bottom: 1.75rem;
+    padding-top: 1.15rem;
+    margin-bottom: 1.5rem;
   }
 
   @media (max-width: 640px) {
@@ -635,92 +636,92 @@
 
   .process-step h4 {
     font-family: var(--font-mono);
-    font-size: 0.62rem;
+    font-size: 0.58rem;
     color: var(--p-muted);
-    margin-bottom: 0.35rem;
+    margin-bottom: 0.3rem;
   }
 
   .process-step p {
-    font-size: 0.78rem;
-    line-height: 1.5;
+    font-size: 0.75rem;
+    line-height: 1.48;
   }
 
   .site-plate-box {
     border: 1px solid var(--p-border);
-    padding: 1.25rem;
-    margin-bottom: 1.75rem;
+    padding: 1rem;
+    margin-bottom: 1.35rem;
     display: flex;
     flex-direction: column;
-    gap: 0.65rem;
+    gap: 0.55rem;
   }
 
   .plate-placeholder {
-    height: 115px;
+    height: 90px;
     border: 1px solid var(--p-border);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.62rem;
-    letter-spacing: 0.18em;
+    font-size: 0.6rem;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--p-muted);
   }
 
   .plate-caption {
     font-family: var(--font-mono);
-    font-size: 0.66rem;
+    font-size: 0.64rem;
     color: var(--p-muted);
   }
 
   .press-scroll {
-    max-height: 220px;
+    max-height: 210px;
     overflow-y: auto;
     border-top: 1px solid var(--p-border);
     border-bottom: 1px solid var(--p-border);
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.35rem;
   }
 
   .press-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.75rem;
+    font-size: 0.73rem;
   }
 
   .press-table td {
-    padding: 0.45rem 0.25rem;
+    padding: 0.42rem 0.25rem;
     border-bottom: 1px solid var(--p-border);
   }
 
   .press-table td:first-child {
     font-family: var(--font-mono);
-    font-size: 0.64rem;
+    font-size: 0.62rem;
     color: var(--p-muted);
-    width: 72px;
+    width: 70px;
   }
 
   .press-table td:nth-child(2) {
     font-family: var(--font-serif);
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     font-weight: 600;
   }
 
   .press-table td:last-child {
     text-align: right;
     color: var(--p-muted);
-    font-size: 0.72rem;
+    font-size: 0.7rem;
   }
 
   .form-mock {
     display: grid;
-    gap: 0.65rem;
-    margin-bottom: 1.5rem;
-    max-width: 440px;
+    gap: 0.6rem;
+    margin-bottom: 1.35rem;
+    max-width: 420px;
   }
 
   .form-field-mock {
     border-bottom: 1px solid var(--p-border);
-    padding: 0.45rem 0;
-    font-size: 0.68rem;
+    padding: 0.42rem 0;
+    font-size: 0.65rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--p-muted);
@@ -728,11 +729,11 @@
 
   .site-footer {
     border-top: 1px solid var(--p-border);
-    padding-top: 0.9rem;
+    padding-top: 0.85rem;
     display: flex;
     justify-content: space-between;
-    font-size: 0.6rem;
-    letter-spacing: 0.16em;
+    font-size: 0.58rem;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--p-muted);
   }
@@ -764,7 +765,7 @@
   }
 
   .modal-header {
-    padding: 1.2rem 1.5rem;
+    padding: 1.15rem 1.5rem;
     border-bottom: 1px solid var(--border-hairline);
     display: flex;
     justify-content: space-between;
@@ -1020,11 +1021,12 @@
 <header>
   <div class="brand-lockup">
     <div class="brand-title">EOLO STUDIOS</div>
-    <div class="brand-sub">Tri-Studio Terminal &amp; Modular Squarespace Copy Builder</div>
+    <div class="brand-sub">Tri-Studio Terminal &amp; Tri-Register Modular Copy Builder</div>
   </div>
   <div class="global-controls">
-    <button onclick="applyPreset('A')" title="Set all slots to Quiet Sanctuary">Preset: All A (Sanctuary)</button>
-    <button onclick="applyPreset('B')" title="Set all slots to Avant-Garde Editorial">Preset: All B (Editorial)</button>
+    <button onclick="applyPreset('A')" title="Set all slots to Quiet Sanctuary">All A: Sanctuary</button>
+    <button onclick="applyPreset('B')" title="Set all slots to Avant-Garde Atelier">All B: Editorial</button>
+    <button onclick="applyPreset('C')" title="Set all slots to Cool, Objective &amp; Pithy">All C: Objective</button>
     <button class="print-action" onclick="printBrandCopy()">Print Brand Copy</button>
     <button class="primary-action" onclick="openManifest()">Export Manifest</button>
   </div>
@@ -1055,7 +1057,6 @@
   </section>
 </main>
 
-<!-- Printable Brand Copy Tearsheet (Populated Dynamically Before Print) -->
 <div id="printTearsheet"></div>
 
 <div class="modal-backdrop" id="manifestModal">
@@ -1114,6 +1115,12 @@ const CHRONOLOGICAL_PRESS = [
   ['Archive', 'NOT JUST A LABEL (NJAL)', 'Verified Designer Profile']
 ];
 
+const REGISTER_NAMES = {
+  A: 'Option A — Sanctuary',
+  B: 'Option B — Editorial',
+  C: 'Option C — Objective'
+};
+
 const STUDIOS_DATA = [
   {
     studioId: 'terminal',
@@ -1133,48 +1140,48 @@ const STUDIOS_DATA = [
             label: 'Terminal Heading',
             type: 'heading',
             A: 'Three Disciplines. One House.',
-            B: 'EOLO Studios: House Directory.'
+            B: 'EOLO Studios: House Directory.',
+            C: 'Couture. Bridal. Alterations.'
           },
           {
             id: 'T-02',
             label: 'Orientation Thesis',
             type: 'body',
             A: 'Operating from a private creative bunker in Palm Beach, EOLO Studios divides its practice across three distinct divisions: custom couture commissions, avant-garde bridal architecture, and museum-grade wardrobe stewardship.',
-            B: 'Select a studio division below to enter bespoke garment engineering, ceremonial design, or private archival alterations—each governed by anatomical pattern drafting and direct collaboration with Cristobal Eolo.'
+            B: 'Select a studio division below to enter bespoke garment engineering, ceremonial design, or private archival alterations—each governed by anatomical pattern drafting and direct collaboration with Cristobal Eolo.',
+            C: 'One Palm Beach atelier operating across three practices: custom garments, unconventional bridal, and structural alterations. Private appointments only.'
           },
           {
             id: 'T-03A',
             label: 'Division 01 Card — Bespoke Couture',
             type: 'card',
-            cardTitle: 'Studio 01 / Bespoke Couture',
-            cardCta: 'Enter Couture Studio',
             A: 'One-of-one eveningwear, internal corsetry, and structured silhouettes drafted for private collection and international stage.',
-            B: 'Sculptural garment engineering and gender-fluid tailoring built around dramatic proportion and hand-finished structure.'
+            B: 'Sculptural garment engineering and gender-fluid tailoring built around dramatic proportion and hand-finished structure.',
+            C: 'Custom corsets, tailored jackets, and one-off pieces built from scratch to exact measurements.'
           },
           {
             id: 'T-03B',
             label: 'Division 02 Card — Avant-Garde Bridal',
             type: 'card',
-            cardTitle: 'Studio 02 / Bridal Architecture',
-            cardCta: 'Enter Bridal Studio',
             A: 'Ceremonial gowns and private trousseau ensembles conceived in complete discretion across personal fittings.',
-            B: 'Unconventional bridal silhouettes pairing classical corsetry and sculpted drape with uncompromising modern line.'
+            B: 'Unconventional bridal silhouettes pairing classical corsetry and sculpted drape with uncompromising modern line.',
+            C: 'Custom bridal and ceremonial wear built around internal structure rather than standard templates.'
           },
           {
             id: 'T-03C',
             label: 'Division 03 Card — Archival Alterations',
             type: 'card',
-            cardTitle: 'Studio 03 / Wardrobe Stewardship',
-            cardCta: 'Enter Alterations Studio',
             A: 'Precision structural tailoring, heirloom restoration, and anatomical recalibration for high-value wardrobes.',
-            B: 'Atelier-grade internal boning adjustments, fit re-engineering, and garment preservation for collectors.'
+            B: 'Atelier-grade internal boning adjustments, fit re-engineering, and garment preservation for collectors.',
+            C: 'Complex fit recalibration, boning repair, and hand-finished tailoring for luxury wardrobes.'
           },
           {
             id: 'T-04',
             label: 'Terminal Footer Callout',
             type: 'cta',
             A: 'Schedule a Private Orientation',
-            B: 'Direct House Inquiries'
+            B: 'Direct House Inquiries',
+            C: 'Book an Appointment'
           }
         ]
       }
@@ -1198,45 +1205,48 @@ const STUDIOS_DATA = [
             label: 'Studio Heading',
             type: 'heading',
             A: 'Bespoke Couture & Sculptural Tailoring.',
-            B: 'Form, Tension, and Transformation.'
+            B: 'Form, Tension, and Transformation.',
+            C: 'Custom Corsetry & Tailoring.'
           },
           {
             id: 'C-02',
             label: 'Studio Thesis',
             type: 'body',
             A: 'Drafted from scratch to exact anatomical measurements, each commission balances internal corsetry with fluid, hand-finished textiles for private clients and performers.',
-            B: 'Rooted in visual art and feminine energy, Cristobal Eolo constructs transformative silhouettes engineered to command both editorial lens and private occasion.'
+            B: 'Rooted in visual art and feminine energy, Cristobal Eolo constructs transformative silhouettes engineered to command both editorial lens and private occasion.',
+            C: 'Every garment starts with a blank pattern block, steel boning, and hand-cut yardage. Built in Palm Beach for private clients, performers, and editorial shoots.'
           },
           {
             id: 'C-P1',
             label: 'Process Step 01 (Pattern & Toile)',
             type: 'step',
-            stepCode: 'STEP 01 / ANATOMICAL DRAFTING',
             A: 'Measurements & Muslin Toile. Personal consultation in Palm Beach or New York to establish silhouette, fabric swatches, and custom pattern blocks.',
-            B: 'Structural Blueprint. Anatomical mapping and steel-boned corset engineering tested in raw cotton toile before cutting final yardage.'
+            B: 'Structural Blueprint. Anatomical mapping and steel-boned corset engineering tested in raw cotton toile before cutting final yardage.',
+            C: '01. Pattern & Toile. Measurements taken in person; silhouette tested in raw cotton before cutting final fabric.'
           },
           {
             id: 'C-P2',
             label: 'Process Step 02 (Construction)',
             type: 'step',
-            stepCode: 'STEP 02 / ATELIER EXECUTION',
             A: 'Bespoke Fittings. Iterative live fittings to refine posture, bias-cut tension, and internal support.',
-            B: 'Sculptural Assembly. Hand-basted horsehair canvas, silk faille rigging, and precision seam architecture.'
+            B: 'Sculptural Assembly. Hand-basted horsehair canvas, silk faille rigging, and precision seam architecture.',
+            C: '02. Fittings & Rigging. Live fittings to lock in internal boning, posture, and seam balance.'
           },
           {
             id: 'C-P3',
             label: 'Process Step 03 (Delivery)',
             type: 'step',
-            stepCode: 'STEP 03 / ARCHIVAL FINISH',
             A: 'Hand-Finished Delivery. Final pressing, garment bag archiving, and private handover.',
-            B: 'Heirloom Completion. Signed interior house label and numbered entry into the EOLO Studios archive.'
+            B: 'Heirloom Completion. Signed interior house label and numbered entry into the EOLO Studios archive.',
+            C: '03. Final Handover. Hand-finished, pressed, and delivered directly from the studio.'
           },
           {
             id: 'C-03',
             label: 'Couture Callout / CTA',
             type: 'cta',
             A: 'Commission a Bespoke Piece',
-            B: 'Request Showroom Pull or VIP Dressing'
+            B: 'Request Showroom Pull or VIP Dressing',
+            C: 'Start a Commission'
           }
         ]
       },
@@ -1253,28 +1263,32 @@ const STUDIOS_DATA = [
             label: 'Press Page Heading',
             type: 'heading',
             A: 'Selected Editorial & Showroom Record.',
-            B: 'Chronological Press & Visual Archive.'
+            B: 'Chronological Press & Visual Archive.',
+            C: 'Press & Archive (2020–2023).'
           },
           {
             id: 'P-02',
             label: 'Press Context',
             type: 'body',
             A: 'Garments by Cristobal Eolo have been commissioned by recording artists and pulled by international stylists through The Confessional Showroom in New York.',
-            B: 'A chronological index of international print placements, music video commissions, and showroom pulls documented between 2020 and 2023.'
+            B: 'A chronological index of international print placements, music video commissions, and showroom pulls documented between 2020 and 2023.',
+            C: 'Published features, music video commissions, and stylist pulls via The Confessional Showroom in New York.'
           },
           {
             id: 'P-03',
             label: 'Archive Plate Caption Style',
             type: 'caption',
             A: 'ARCHIVE PLATE — Custom Structured Corset & Silk Faille (Worn by Alice Glass, Schön! Magazine, 2021)',
-            B: 'FIG. 01 — Editorial Dress, Paper Magazine (2022) • The Confessional Showroom Pull'
+            B: 'FIG. 01 — Editorial Dress, Paper Magazine (2022) • The Confessional Showroom Pull',
+            C: '01 / Custom Corset & Dress — Alice Glass, Schön! Magazine (2021)'
           },
           {
             id: 'P-04',
             label: 'Press Callout / CTA',
             type: 'cta',
             A: 'Editorial & Showroom Inquiries',
-            B: 'Explore the Visual Archive'
+            B: 'Explore the Visual Archive',
+            C: 'Request Press Pulls'
           }
         ],
         lockedPress: true
@@ -1299,45 +1313,48 @@ const STUDIOS_DATA = [
             label: 'Bridal Heading',
             type: 'heading',
             A: 'Bespoke Bridal & Ceremonial Form.',
-            B: 'Unconventional Bridal Architecture.'
+            B: 'Unconventional Bridal Architecture.',
+            C: 'Custom Bridal & Ceremony.'
           },
           {
             id: 'B-02',
             label: 'Bridal Thesis',
             type: 'body',
             A: 'Conceived in complete discretion in Palm Beach, EOLO Studios designs one-of-one bridal gowns and rehearsal ensembles pairing classical hand-finishing with modern structure.',
-            B: 'Rejecting conventional bridal templates in favor of sculpted corsetry, architectural drape, and enduring heirloom construction built around the wearer.'
+            B: 'Rejecting conventional bridal templates in favor of sculpted corsetry, architectural drape, and enduring heirloom construction built around the wearer.',
+            C: 'One-off bridal gowns and ceremonial pieces built around internal corsetry and sharp proportion. No off-the-rack templates.'
           },
           {
             id: 'B-P1',
             label: 'Bridal Process 01 (Concept)',
             type: 'step',
-            stepCode: 'PHASE 01 / PRIVATE DIALOGUE',
             A: 'Silhouette & Textile Curation. Private studio appointment to review silk weights, French laces, and structural sketches.',
-            B: 'Architectural Study. Proportion trials and internal corset engineering tailored to ceremony movement.'
+            B: 'Architectural Study. Proportion trials and internal corset engineering tailored to ceremony movement.',
+            C: '01. Fabric & Line. Review silk weights, lace, and structural sketches in a private studio session.'
           },
           {
             id: 'B-P2',
             label: 'Bridal Process 02 (Fittings)',
             type: 'step',
-            stepCode: 'PHASE 02 / TOILE & FITTING',
             A: 'Three-Stage Fitting Cadence. Muslin prototype followed by silk fittings to calibrate bustier tension and train drape.',
-            B: 'Precision Sculpting. Hand-pinned drape adjustments and custom boning channels engineered for effortless posture.'
+            B: 'Precision Sculpting. Hand-pinned drape adjustments and custom boning channels engineered for effortless posture.',
+            C: '02. Toile & Fittings. Three-stage fitting process from muslin mockup to final silk construction.'
           },
           {
             id: 'B-P3',
             label: 'Bridal Process 03 (Heirloom)',
             type: 'step',
-            stepCode: 'PHASE 03 / CEREMONIAL HANDOVER',
             A: 'Final Pressing & Preservation. Delivered in museum-grade cotton garment housing prior to travel or ceremony.',
-            B: 'Post-Ceremony Archiving. Optional structural conversion or heirloom preservation by the atelier.'
+            B: 'Post-Ceremony Archiving. Optional structural conversion or heirloom preservation by the atelier.',
+            C: '03. Delivery & Care. Pressed, bagged in cotton garment housing, and ready for ceremony or travel.'
           },
           {
             id: 'B-03',
             label: 'Bridal Callout / CTA',
             type: 'cta',
             A: 'Request a Private Bridal Appointment',
-            B: 'Inquire Regarding Bridal Commissions'
+            B: 'Inquire Regarding Bridal Commissions',
+            C: 'Book a Bridal Consultation'
           }
         ]
       }
@@ -1361,45 +1378,48 @@ const STUDIOS_DATA = [
             label: 'Alterations Heading',
             type: 'heading',
             A: 'Wardrobe Stewardship & Archival Tailoring.',
-            B: 'Precision Garment Engineering.'
+            B: 'Precision Garment Engineering.',
+            C: 'Couture & Archival Alterations.'
           },
           {
             id: 'AL-02',
             label: 'Alterations Thesis',
             type: 'body',
             A: 'Serving Worth Avenue collectors and private wardrobes, the atelier executes complex structural tailoring, heirloom restoration, and fit recalibration for runway and couture pieces.',
-            B: 'Anatomical re-proportioning, internal boning replacement, and delicate silk/lace reconstruction performed with master-couturier discipline.'
+            B: 'Anatomical re-proportioning, internal boning replacement, and delicate silk/lace reconstruction performed with master-couturier discipline.',
+            C: 'Structural tailoring, boning replacement, and precision fit work for designer, vintage, and eveningwear wardrobes in Palm Beach.'
           },
           {
             id: 'AL-P1',
             label: 'Stewardship Principle 01',
             type: 'step',
-            stepCode: '01 / STRUCTURAL ASSESSMENT',
             A: 'Garment Inspection. Evaluation of seam allowances, internal canvassing, and original house construction.',
-            B: 'Diagnostic Pinning. Live fitting to map balance, shoulder pitch, and waist suppression without disturbing original drape.'
+            B: 'Diagnostic Pinning. Live fitting to map balance, shoulder pitch, and waist suppression without disturbing original drape.',
+            C: '01. Assessment. Full check of seam allowances, internal structure, and fit on the body.'
           },
           {
             id: 'AL-P2',
             label: 'Stewardship Principle 02',
             type: 'step',
-            stepCode: '02 / INVISIBLE INTERVENTION',
             A: 'Original Stitch Matching. Hand-finished hems, French seams, and invisible closures matched to the originating house.',
-            B: 'Internal Reinforcement. Upgrading vintage or delicate eveningwear with custom stays and discreet support.'
+            B: 'Internal Reinforcement. Upgrading vintage or delicate eveningwear with custom stays and discreet support.',
+            C: '02. Clean Execution. Hand-finished hems, French seams, and internal stays matched to the original build.'
           },
           {
             id: 'AL-P3',
             label: 'Stewardship Principle 03',
             type: 'step',
-            stepCode: '03 / PRIVATE DISCRETION',
             A: 'By-Appointment Handling. Insured in-studio care in Palm Beach with itemized workshop estimates.',
-            B: 'Rapid Wardrobe Readiness. Coordinated fittings for Palm Beach season, gala calendars, and travel.'
+            B: 'Rapid Wardrobe Readiness. Coordinated fittings for Palm Beach season, gala calendars, and travel.',
+            C: '03. Private Turnaround. Itemized workshop quotes and scheduled fittings in Palm Beach.'
           },
           {
             id: 'AL-03',
             label: 'Intake Form CTA',
             type: 'cta',
             A: 'Book a Private Fitting & Intake',
-            B: 'Submit Wardrobe Inquiry'
+            B: 'Submit Wardrobe Inquiry',
+            C: 'Schedule a Fitting'
           }
         ]
       }
@@ -1478,17 +1498,24 @@ function renderMenu() {
         <div class="options-grid">
           <div class="option-box ${choice === 'A' ? 'selected' : ''}" onclick="selectOption('${slot.id}', 'A')">
             <div class="option-tag">
-              <span>Option A — Worth Ave Sanctuary</span>
+              <span>${REGISTER_NAMES.A}</span>
               <span class="radio-indicator"></span>
             </div>
             <div class="option-copy ${copyClass}">${slot.A}</div>
           </div>
           <div class="option-box ${choice === 'B' ? 'selected' : ''}" onclick="selectOption('${slot.id}', 'B')">
             <div class="option-tag">
-              <span>Option B — Avant-Garde Atelier</span>
+              <span>${REGISTER_NAMES.B}</span>
               <span class="radio-indicator"></span>
             </div>
             <div class="option-copy ${copyClass}">${slot.B}</div>
+          </div>
+          <div class="option-box ${choice === 'C' ? 'selected' : ''}" onclick="selectOption('${slot.id}', 'C')">
+            <div class="option-tag">
+              <span>${REGISTER_NAMES.C}</span>
+              <span class="radio-indicator"></span>
+            </div>
+            <div class="option-copy ${copyClass}">${slot.C}</div>
           </div>
         </div>
       </div>
@@ -1693,7 +1720,7 @@ function applyPreset(option) {
   renderPageTabs();
   renderMenu();
   renderPreview();
-  showToast(`Applied Option ${option} across all three studios`);
+  showToast(`Applied ${REGISTER_NAMES[option]} across all three studios`);
 }
 
 function setPreviewTheme(mode) {
@@ -1743,7 +1770,7 @@ function buildPrintTearsheet() {
       `;
       page.slots.forEach(slot => {
         const picked = selections[slot.id];
-        const regLabel = picked === 'A' ? 'OPTION A — WORTH AVE SANCTUARY' : 'OPTION B — AVANT-GARDE ATELIER';
+        const regLabel = REGISTER_NAMES[picked].toUpperCase();
         const copyClass = slot.type === 'heading' ? 'is-h' : '';
         html += `
           <div class="print-slot-item">
@@ -1818,8 +1845,7 @@ function buildManifestMarkdown() {
 `;
       page.slots.forEach(slot => {
         const picked = selections[slot.id];
-        const label = picked === 'A' ? 'Worth Ave Sanctuary' : 'Avant-Garde Atelier';
-        md += `- **[${slot.id} — Option ${picked} (${label})] ${slot.label}:** ${slot[picked]}
+        md += `- **[${slot.id} — ${REGISTER_NAMES[picked]}] ${slot.label}:** ${slot[picked]}
 `;
       });
       md += `
