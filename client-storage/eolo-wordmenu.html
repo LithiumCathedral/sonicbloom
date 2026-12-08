@@ -3,25 +3,22 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>EOLO STUDIOS — Modular Copy Architecture &amp; Live Selector</title>
+<meta name="robots" content="noindex, nofollow" />
+<title>EOLO STUDIOS — Monochrome Modular Copy Menu &amp; Print Sheet</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg-obsidian: #0C0C0C;
-    --bg-surface: #131313;
-    --bg-elevated: #1A1A1A;
-    --border-hairline: rgba(244, 242, 238, 0.14);
-    --border-strong: rgba(244, 242, 238, 0.35);
-    --text-plaster: #F4F2EE;
-    --text-muted: #9A968F;
-    --text-dim: #66635E;
-    --accent-gold: #C8B99E;
-    --preview-bg: #F4F2EE;
-    --preview-ink: #111111;
-    --preview-muted: #55524D;
-    --preview-border: rgba(17, 17, 17, 0.14);
+    --bg-canvas: #FFFFFF;
+    --bg-surface: #FAFAFA;
+    --bg-muted: #F2F2F2;
+    --ink-primary: #0D0D0D;
+    --ink-secondary: #4A4A4A;
+    --ink-dim: #767676;
+    --border-hairline: #D8D8D8;
+    --border-strong: #0D0D0D;
+    --select-red: #8B0000;
     --font-serif: 'Cormorant Garamond', Georgia, serif;
     --font-sans: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
@@ -34,8 +31,8 @@
   }
 
   body {
-    background-color: var(--bg-obsidian);
-    color: var(--text-plaster);
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
     font-family: var(--font-sans);
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
@@ -44,16 +41,16 @@
     flex-direction: column;
   }
 
-  /* Header Bar */
+  /* Top Control Bar */
   header {
-    border-bottom: 1px solid var(--border-hairline);
-    padding: 1.25rem 2rem;
+    border-bottom: 1px solid var(--border-strong);
+    padding: 1.15rem 2rem;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 1rem;
-    background: var(--bg-obsidian);
+    background: var(--bg-canvas);
     position: sticky;
     top: 0;
     z-index: 50;
@@ -62,95 +59,166 @@
   .brand-lockup {
     display: flex;
     flex-direction: column;
-    gap: 0.2rem;
+    gap: 0.15rem;
   }
 
   .brand-title {
     font-family: var(--font-serif);
     font-size: 1.5rem;
-    font-weight: 500;
+    font-weight: 600;
     letter-spacing: 0.18em;
     text-transform: uppercase;
+    color: var(--ink-primary);
   }
 
   .brand-sub {
-    font-size: 0.68rem;
+    font-size: 0.66rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--text-muted);
+    color: var(--ink-secondary);
   }
 
   .global-controls {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.6rem;
+    gap: 0.5rem;
   }
 
   button {
-    background: transparent;
+    background: var(--bg-canvas);
     border: 1px solid var(--border-hairline);
-    color: var(--text-plaster);
+    color: var(--ink-primary);
     font-family: var(--font-sans);
-    font-size: 0.7rem;
-    letter-spacing: 0.15em;
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    padding: 0.6rem 1rem;
+    padding: 0.55rem 0.85rem;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: all 0.18s ease;
   }
 
   button:hover {
-    border-color: var(--text-plaster);
-    background: rgba(244, 242, 238, 0.05);
+    border-color: var(--ink-primary);
+    background: var(--bg-muted);
+  }
+
+  button.print-action {
+    border: 1.5px solid var(--select-red);
+    color: var(--select-red);
+    font-weight: 600;
+  }
+
+  button.print-action:hover {
+    background: var(--select-red);
+    color: #FFFFFF;
   }
 
   button.primary-action {
-    background: var(--text-plaster);
-    color: var(--bg-obsidian);
-    border-color: var(--text-plaster);
+    background: var(--ink-primary);
+    color: #FFFFFF;
+    border-color: var(--ink-primary);
     font-weight: 500;
   }
 
   button.primary-action:hover {
-    background: var(--accent-gold);
-    border-color: var(--accent-gold);
+    background: #333333;
   }
 
-  /* Navigation Tabs */
+  /* Tier 1: Studio Division Selector */
+  .studio-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid var(--border-hairline);
+    background: var(--bg-surface);
+  }
+
+  @media (max-width: 900px) {
+    .studio-bar {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .studio-btn {
+    border: none;
+    border-right: 1px solid var(--border-hairline);
+    border-bottom: 2px solid transparent;
+    padding: 0.9rem 1.25rem;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+    color: var(--ink-secondary);
+    background: transparent;
+  }
+
+  .studio-btn:last-child {
+    border-right: none;
+  }
+
+  .studio-btn.active {
+    background: var(--bg-canvas);
+    color: var(--ink-primary);
+    border-bottom-color: var(--select-red);
+  }
+
+  .studio-code {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    color: var(--ink-dim);
+    letter-spacing: 0.12em;
+  }
+
+  .studio-btn.active .studio-code {
+    color: var(--select-red);
+    font-weight: 500;
+  }
+
+  .studio-name {
+    font-family: var(--font-serif);
+    font-size: 1.08rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: none;
+    color: inherit;
+  }
+
+  /* Tier 2: Page Sub-Tabs */
   .page-tabs {
     display: flex;
     overflow-x: auto;
     border-bottom: 1px solid var(--border-hairline);
-    background: var(--bg-surface);
+    background: var(--bg-canvas);
     padding: 0 2rem;
   }
 
   .tab-btn {
     border: none;
     border-bottom: 2px solid transparent;
-    padding: 1rem 1.25rem;
-    color: var(--text-muted);
+    padding: 0.8rem 1.15rem;
+    color: var(--ink-secondary);
     white-space: nowrap;
-    font-size: 0.72rem;
-    letter-spacing: 0.18em;
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    background: transparent;
   }
 
   .tab-btn:hover {
     background: transparent;
-    color: var(--text-plaster);
+    color: var(--ink-primary);
   }
 
   .tab-btn.active {
-    color: var(--text-plaster);
-    border-bottom-color: var(--accent-gold);
+    color: var(--ink-primary);
+    border-bottom-color: var(--select-red);
+    font-weight: 500;
   }
 
   .tab-count {
     font-family: var(--font-mono);
-    font-size: 0.65rem;
-    color: var(--text-dim);
-    margin-left: 0.4rem;
+    font-size: 0.62rem;
+    color: var(--ink-dim);
+    margin-left: 0.35rem;
   }
 
   /* Main Split Workspace */
@@ -160,50 +228,51 @@
     flex: 1;
   }
 
-  @media (max-width: 1024px) {
+  @media (max-width: 1060px) {
     .workspace {
       grid-template-columns: 1fr;
     }
   }
 
-  /* Left Pane: Modular Slot Menu */
+  /* Left Pane: Monochrome Modular Slot Menu */
   .menu-pane {
     padding: 2rem;
     border-right: 1px solid var(--border-hairline);
     display: flex;
     flex-direction: column;
-    gap: 1.75rem;
+    gap: 1.4rem;
+    background: var(--bg-canvas);
   }
 
   .page-meta-bar {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    border-bottom: 1px solid var(--border-hairline);
-    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-strong);
+    padding-bottom: 0.85rem;
     gap: 1rem;
   }
 
   .page-meta-bar h2 {
     font-family: var(--font-serif);
-    font-size: 1.65rem;
-    font-weight: 400;
-    letter-spacing: 0.04em;
+    font-size: 1.55rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
   }
 
   .page-slug {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--accent-gold);
+    font-size: 0.7rem;
+    color: var(--ink-secondary);
   }
 
   .slot-card {
     border: 1px solid var(--border-hairline);
     background: var(--bg-surface);
-    padding: 1.25rem;
+    padding: 1.15rem;
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 0.85rem;
   }
 
   .slot-header {
@@ -211,27 +280,28 @@
     justify-content: space-between;
     align-items: center;
     border-bottom: 1px solid var(--border-hairline);
-    padding-bottom: 0.65rem;
+    padding-bottom: 0.5rem;
   }
 
   .slot-id {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--accent-gold);
+    font-size: 0.68rem;
+    color: var(--ink-primary);
+    font-weight: 500;
     letter-spacing: 0.08em;
   }
 
   .slot-label {
-    font-size: 0.72rem;
+    font-size: 0.68rem;
     text-transform: uppercase;
     letter-spacing: 0.16em;
-    color: var(--text-muted);
+    color: var(--ink-secondary);
   }
 
   .options-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 0.85rem;
+    gap: 0.8rem;
   }
 
   @media (max-width: 640px) {
@@ -242,104 +312,108 @@
 
   .option-box {
     border: 1px solid var(--border-hairline);
-    background: var(--bg-obsidian);
-    padding: 1rem;
+    background: var(--bg-canvas);
+    padding: 0.95rem;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
     display: flex;
     flex-direction: column;
-    gap: 0.55rem;
-    position: relative;
+    gap: 0.5rem;
   }
 
   .option-box:hover {
-    border-color: var(--border-strong);
+    border-color: var(--ink-primary);
   }
 
+  /* Dark Red Selection Outline Only */
   .option-box.selected {
-    border-color: var(--accent-gold);
-    background: #171614;
+    border: 2px solid var(--select-red);
+    box-shadow: inset 0 0 0 1px rgba(139, 0, 0, 0.12);
+    background: var(--bg-canvas);
   }
 
   .option-tag {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 0.65rem;
-    letter-spacing: 0.16em;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
     text-transform: uppercase;
-    color: var(--text-muted);
+    color: var(--ink-dim);
   }
 
   .option-box.selected .option-tag {
-    color: var(--accent-gold);
+    color: var(--select-red);
+    font-weight: 600;
   }
 
   .radio-indicator {
     width: 12px;
     height: 12px;
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--ink-dim);
     display: inline-flex;
     align-items: center;
     justify-content: center;
   }
 
   .option-box.selected .radio-indicator {
-    border-color: var(--accent-gold);
+    border: 1.5px solid var(--select-red);
   }
 
   .option-box.selected .radio-indicator::after {
     content: "";
     width: 6px;
     height: 6px;
-    background: var(--accent-gold);
+    background: var(--select-red);
   }
 
   .option-copy {
-    font-size: 0.88rem;
-    color: var(--text-plaster);
+    font-size: 0.86rem;
+    color: var(--ink-primary);
     line-height: 1.55;
   }
 
   .option-copy.is-heading {
     font-family: var(--font-serif);
-    font-size: 1.2rem;
+    font-size: 1.18rem;
+    font-weight: 500;
     line-height: 1.25;
   }
 
   .option-copy.is-cta {
-    font-size: 0.72rem;
-    letter-spacing: 0.16em;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
     text-transform: uppercase;
-    padding-top: 0.25rem;
+    padding-top: 0.2rem;
   }
 
   .locked-block {
-    background: var(--bg-obsidian);
+    background: var(--bg-canvas);
     border: 1px dashed var(--border-hairline);
-    padding: 1rem;
-    font-size: 0.84rem;
-    color: var(--text-muted);
-    line-height: 1.6;
+    padding: 0.95rem;
+    font-size: 0.82rem;
+    color: var(--ink-secondary);
+    line-height: 1.55;
+    max-height: 260px;
+    overflow-y: auto;
   }
 
   .locked-block ul {
     list-style: none;
-    margin-top: 0.4rem;
   }
 
   .locked-block li {
-    padding: 0.25rem 0;
-    border-bottom: 1px solid rgba(244, 242, 238, 0.06);
+    padding: 0.3rem 0;
+    border-bottom: 1px solid #ECECEC;
   }
 
   .locked-block li:last-child {
     border-bottom: none;
   }
 
-  /* Right Pane: Live Squarespace Aesthetic Preview */
+  /* Right Pane: Live Monochrome Preview */
   .preview-pane {
-    background: var(--bg-obsidian);
+    background: var(--bg-muted);
     padding: 2rem;
     display: flex;
     flex-direction: column;
@@ -353,10 +427,10 @@
   }
 
   .preview-label {
-    font-size: 0.68rem;
+    font-size: 0.66rem;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--text-muted);
+    color: var(--ink-secondary);
   }
 
   .theme-switch {
@@ -366,34 +440,34 @@
 
   .theme-switch button {
     padding: 0.35rem 0.65rem;
-    font-size: 0.62rem;
+    font-size: 0.6rem;
   }
 
   .theme-switch button.active {
-    background: var(--text-plaster);
-    color: var(--bg-obsidian);
-    border-color: var(--text-plaster);
+    background: var(--ink-primary);
+    color: #FFFFFF;
+    border-color: var(--ink-primary);
   }
 
   .browser-frame {
-    border: 1px solid var(--border-hairline);
+    border: 1px solid var(--border-strong);
     flex: 1;
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    background: #FFFFFF;
   }
 
   .browser-chrome {
-    background: #181818;
+    background: var(--bg-surface);
     border-bottom: 1px solid var(--border-hairline);
-    padding: 0.6rem 1rem;
+    padding: 0.55rem 1rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
     font-family: var(--font-mono);
-    font-size: 0.68rem;
-    color: var(--text-muted);
+    font-size: 0.66rem;
+    color: var(--ink-secondary);
   }
 
   .dots {
@@ -405,13 +479,17 @@
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: rgba(244, 242, 238, 0.22);
+    border: 1px solid var(--ink-dim);
   }
 
   .site-canvas {
-    background: var(--preview-bg);
-    color: var(--preview-ink);
-    padding: 2.5rem 2.25rem;
+    --p-bg: #FFFFFF;
+    --p-ink: #0D0D0D;
+    --p-muted: #525252;
+    --p-border: #D8D8D8;
+    background: var(--p-bg);
+    color: var(--p-ink);
+    padding: 2.25rem 2rem;
     flex: 1;
     display: flex;
     flex-direction: column;
@@ -420,188 +498,250 @@
   }
 
   .site-canvas.dark-mode {
-    --preview-bg: #111111;
-    --preview-ink: #F4F2EE;
-    --preview-muted: #A39F98;
-    --preview-border: rgba(244, 242, 238, 0.16);
+    --p-bg: #0D0D0D;
+    --p-ink: #F5F5F5;
+    --p-muted: #A3A3A3;
+    --p-border: #2E2E2E;
   }
 
   .site-nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid var(--preview-border);
-    padding-bottom: 1rem;
-    margin-bottom: 2.5rem;
-    font-size: 0.65rem;
-    letter-spacing: 0.2em;
+    border-bottom: 1px solid var(--p-border);
+    padding-bottom: 0.9rem;
+    margin-bottom: 2rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
   }
 
   .site-nav-links {
     display: flex;
-    gap: 1.1rem;
-    color: var(--preview-muted);
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    color: var(--p-muted);
   }
 
   .site-nav-links span.current {
-    color: var(--preview-ink);
+    color: var(--p-ink);
     text-decoration: underline;
     text-underline-offset: 4px;
   }
 
   .site-hero {
     max-width: 540px;
-    margin-bottom: 2.5rem;
+    margin-bottom: 2rem;
   }
 
   .site-eyebrow {
-    font-size: 0.62rem;
+    font-size: 0.6rem;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: var(--preview-muted);
-    margin-bottom: 0.85rem;
+    color: var(--p-muted);
+    margin-bottom: 0.75rem;
   }
 
   .site-h1 {
     font-family: var(--font-serif);
-    font-size: 2.45rem;
-    font-weight: 400;
+    font-size: 2.25rem;
+    font-weight: 500;
     line-height: 1.12;
-    margin-bottom: 1.15rem;
-    letter-spacing: -0.01em;
+    margin-bottom: 1rem;
   }
 
   .site-lead {
-    font-size: 0.92rem;
-    line-height: 1.7;
-    color: var(--preview-muted);
-    margin-bottom: 1.75rem;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--p-muted);
+    margin-bottom: 1.5rem;
   }
 
   .site-cta {
     display: inline-block;
-    border: 1px solid var(--preview-ink);
-    padding: 0.75rem 1.35rem;
-    font-size: 0.66rem;
+    border: 1px solid var(--p-ink);
+    padding: 0.7rem 1.25rem;
+    font-size: 0.64rem;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--preview-ink);
+    color: var(--p-ink);
   }
 
-  .site-pillars {
+  .tri-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 1.25rem;
-    border-top: 1px solid var(--preview-border);
-    padding-top: 1.5rem;
-    margin-bottom: 2rem;
+    gap: 1.1rem;
+    border-top: 1px solid var(--p-border);
+    padding-top: 1.4rem;
+    margin-bottom: 1.75rem;
   }
 
-  @media (max-width: 640px) {
-    .site-pillars {
+  @media (max-width: 680px) {
+    .tri-grid {
       grid-template-columns: 1fr;
     }
   }
 
-  .pillar-item h4 {
-    font-size: 0.62rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--preview-muted);
-    margin-bottom: 0.45rem;
-  }
-
-  .pillar-item p {
-    font-size: 0.78rem;
-    line-height: 1.55;
-    color: var(--preview-ink);
-  }
-
-  .site-plate-box {
-    border: 1px solid var(--preview-border);
-    padding: 1.5rem;
-    margin-bottom: 2rem;
+  .tri-card {
+    border: 1px solid var(--p-border);
+    padding: 1rem;
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
     gap: 0.75rem;
   }
 
+  .tri-card-num {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: var(--p-muted);
+  }
+
+  .tri-card-title {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 0.25rem 0;
+  }
+
+  .tri-card-desc {
+    font-size: 0.76rem;
+    line-height: 1.5;
+    color: var(--p-muted);
+  }
+
+  .tri-card-link {
+    font-size: 0.6rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    border-top: 1px solid var(--p-border);
+    padding-top: 0.55rem;
+  }
+
+  .process-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    border-top: 1px solid var(--p-border);
+    padding-top: 1.25rem;
+    margin-bottom: 1.75rem;
+  }
+
+  @media (max-width: 640px) {
+    .process-strip {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .process-step h4 {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    color: var(--p-muted);
+    margin-bottom: 0.35rem;
+  }
+
+  .process-step p {
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  .site-plate-box {
+    border: 1px solid var(--p-border);
+    padding: 1.25rem;
+    margin-bottom: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
   .plate-placeholder {
-    height: 150px;
-    border: 1px solid var(--preview-border);
+    height: 115px;
+    border: 1px solid var(--p-border);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.65rem;
-    letter-spacing: 0.2em;
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--preview-muted);
+    color: var(--p-muted);
   }
 
   .plate-caption {
     font-family: var(--font-mono);
-    font-size: 0.68rem;
-    color: var(--preview-muted);
+    font-size: 0.66rem;
+    color: var(--p-muted);
+  }
+
+  .press-scroll {
+    max-height: 220px;
+    overflow-y: auto;
+    border-top: 1px solid var(--p-border);
+    border-bottom: 1px solid var(--p-border);
+    margin-bottom: 1.5rem;
   }
 
   .press-table {
     width: 100%;
     border-collapse: collapse;
-    margin-bottom: 2rem;
-    font-size: 0.78rem;
+    font-size: 0.75rem;
   }
 
   .press-table td {
-    padding: 0.55rem 0;
-    border-bottom: 1px solid var(--preview-border);
+    padding: 0.45rem 0.25rem;
+    border-bottom: 1px solid var(--p-border);
+  }
+
+  .press-table td:first-child {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    color: var(--p-muted);
+    width: 72px;
   }
 
   .press-table td:nth-child(2) {
-    font-style: italic;
     font-family: var(--font-serif);
-    font-size: 0.92rem;
+    font-size: 0.9rem;
+    font-weight: 600;
   }
 
   .press-table td:last-child {
     text-align: right;
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    color: var(--preview-muted);
+    color: var(--p-muted);
+    font-size: 0.72rem;
   }
 
   .form-mock {
     display: grid;
-    gap: 0.75rem;
-    margin-bottom: 1.75rem;
+    gap: 0.65rem;
+    margin-bottom: 1.5rem;
     max-width: 440px;
   }
 
   .form-field-mock {
-    border-bottom: 1px solid var(--preview-border);
-    padding: 0.5rem 0;
-    font-size: 0.72rem;
+    border-bottom: 1px solid var(--p-border);
+    padding: 0.45rem 0;
+    font-size: 0.68rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--preview-muted);
+    color: var(--p-muted);
   }
 
   .site-footer {
-    border-top: 1px solid var(--preview-border);
-    padding-top: 1rem;
+    border-top: 1px solid var(--p-border);
+    padding-top: 0.9rem;
     display: flex;
     justify-content: space-between;
-    font-size: 0.62rem;
+    font-size: 0.6rem;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--preview-muted);
+    color: var(--p-muted);
   }
 
   /* Export Modal */
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.84);
+    background: rgba(0, 0, 0, 0.65);
     display: none;
     align-items: center;
     justify-content: center;
@@ -614,17 +754,17 @@
   }
 
   .modal-panel {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-strong);
+    background: #FFFFFF;
+    border: 1.5px solid var(--ink-primary);
     width: 100%;
-    max-width: 760px;
+    max-width: 800px;
     max-height: 88vh;
     display: flex;
     flex-direction: column;
   }
 
   .modal-header {
-    padding: 1.25rem 1.5rem;
+    padding: 1.2rem 1.5rem;
     border-bottom: 1px solid var(--border-hairline);
     display: flex;
     justify-content: space-between;
@@ -634,8 +774,8 @@
   .modal-header h3 {
     font-family: var(--font-serif);
     font-size: 1.35rem;
-    font-weight: 400;
-    letter-spacing: 0.06em;
+    font-weight: 500;
+    letter-spacing: 0.04em;
   }
 
   .modal-body {
@@ -645,13 +785,13 @@
   }
 
   pre.manifest-output {
-    background: var(--bg-obsidian);
+    background: var(--bg-surface);
     border: 1px solid var(--border-hairline);
     padding: 1.25rem;
     font-family: var(--font-mono);
-    font-size: 0.76rem;
+    font-size: 0.74rem;
     line-height: 1.6;
-    color: var(--text-plaster);
+    color: var(--ink-primary);
     white-space: pre-wrap;
     word-break: break-word;
   }
@@ -668,13 +808,14 @@
     position: fixed;
     bottom: 1.5rem;
     right: 1.5rem;
-    background: var(--accent-gold);
-    color: var(--bg-obsidian);
+    background: var(--ink-primary);
+    color: #FFFFFF;
+    border: 1.5px solid var(--select-red);
     padding: 0.75rem 1.25rem;
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    font-weight: 600;
+    font-weight: 500;
     opacity: 0;
     transform: translateY(10px);
     pointer-events: none;
@@ -686,6 +827,192 @@
     opacity: 1;
     transform: translateY(0);
   }
+
+  /* DEDICATED PRINT TEARSHEET CONTAINER (Hidden on Screen, Active on Print) */
+  #printTearsheet {
+    display: none;
+  }
+
+  @media print {
+    @page {
+      size: letter portrait;
+      margin: 0.65in;
+    }
+
+    body {
+      background: #FFFFFF !important;
+      color: #0D0D0D !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    header,
+    .studio-bar,
+    .page-tabs,
+    .workspace,
+    .modal-backdrop,
+    .toast {
+      display: none !important;
+    }
+
+    #printTearsheet {
+      display: block !important;
+      width: 100%;
+    }
+
+    .print-header {
+      border-bottom: 2px solid #0D0D0D;
+      padding-bottom: 0.65rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .print-title {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .print-meta {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      text-align: right;
+      color: #4A4A4A;
+      line-height: 1.45;
+    }
+
+    .print-studio-section {
+      margin-bottom: 1.5rem;
+      page-break-inside: avoid;
+    }
+
+    .print-studio-banner {
+      background: #F2F2F2 !important;
+      border-top: 1.5px solid #0D0D0D;
+      border-bottom: 1px solid #0D0D0D;
+      padding: 0.45rem 0.65rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .print-studio-banner h3 {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    .print-studio-banner span {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: #4A4A4A;
+    }
+
+    .print-page-group {
+      margin-bottom: 0.9rem;
+    }
+
+    .print-page-title {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #4A4A4A;
+      margin-bottom: 0.45rem;
+    }
+
+    .print-slot-item {
+      border: 1.5px solid #8B0000 !important;
+      padding: 0.55rem 0.75rem;
+      margin-bottom: 0.45rem;
+      page-break-inside: avoid;
+    }
+
+    .print-slot-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: #8B0000 !important;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+
+    .print-slot-copy {
+      font-size: 0.85rem;
+      line-height: 1.45;
+      color: #0D0D0D;
+    }
+
+    .print-slot-copy.is-h {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 600;
+    }
+
+    .print-press-section {
+      margin-top: 1.25rem;
+      page-break-before: auto;
+    }
+
+    .print-press-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.72rem;
+    }
+
+    .print-press-table th {
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      border-bottom: 1.5px solid #0D0D0D;
+      padding: 0.35rem 0.25rem;
+    }
+
+    .print-press-table td {
+      padding: 0.32rem 0.25rem;
+      border-bottom: 1px solid #D8D8D8;
+    }
+
+    .print-press-table td:first-child {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      width: 78px;
+    }
+
+    .print-press-table td:nth-child(2) {
+      font-family: var(--font-serif);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .print-press-table td:last-child {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: #767676;
+      width: 140px;
+    }
+
+    .print-footer {
+      margin-top: 1.5rem;
+      border-top: 1px solid #0D0D0D;
+      padding-top: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      display: flex;
+      justify-content: space-between;
+      color: #4A4A4A;
+    }
+  }
 </style>
 </head>
 <body>
@@ -693,15 +1020,17 @@
 <header>
   <div class="brand-lockup">
     <div class="brand-title">EOLO STUDIOS</div>
-    <div class="brand-sub">Modular Copy Architecture &amp; Live Squarespace Preview</div>
+    <div class="brand-sub">Tri-Studio Terminal &amp; Modular Squarespace Copy Builder</div>
   </div>
   <div class="global-controls">
-    <button onclick="applyPreset('A')" title="Set all slots to Quiet Worth Avenue Sanctuary">Preset: All A (Sanctuary)</button>
-    <button onclick="applyPreset('B')" title="Set all slots to Avant-Garde Atelier">Preset: All B (Avant-Garde)</button>
-    <button class="primary-action" onclick="openManifest()">Export Final Manifest</button>
+    <button onclick="applyPreset('A')" title="Set all slots to Quiet Sanctuary">Preset: All A (Sanctuary)</button>
+    <button onclick="applyPreset('B')" title="Set all slots to Avant-Garde Editorial">Preset: All B (Editorial)</button>
+    <button class="print-action" onclick="printBrandCopy()">Print Brand Copy</button>
+    <button class="primary-action" onclick="openManifest()">Export Manifest</button>
   </div>
 </header>
 
+<div class="studio-bar" id="studioBar"></div>
 <nav class="page-tabs" id="pageTabs"></nav>
 
 <main class="workspace">
@@ -709,27 +1038,30 @@
 
   <section class="preview-pane">
     <div class="preview-toolbar">
-      <span class="preview-label">Live Layout Preview (Fluid Engine Simulation)</span>
+      <span class="preview-label">Live Squarespace Fluid Engine Simulation</span>
       <div class="theme-switch">
-        <button id="btnPlaster" class="active" onclick="setPreviewTheme('plaster')">Raw Plaster</button>
-        <button id="btnObsidian" onclick="setPreviewTheme('obsidian')">Obsidian Bunker</button>
+        <button id="btnPlaster" class="active" onclick="setPreviewTheme('plaster')">Light Paper</button>
+        <button id="btnObsidian" onclick="setPreviewTheme('obsidian')">Dark Ink</button>
       </div>
     </div>
     <div class="browser-frame">
       <div class="browser-chrome">
         <div class="dots"><span></span><span></span><span></span></div>
-        <div id="browserUrl">cristobaleolo.com/</div>
-        <div>SQUARESPACE 7.1 DRAFT</div>
+        <div id="browserUrl">eolostudios.com/</div>
+        <div>MONOCHROME DRAFT</div>
       </div>
       <div class="site-canvas" id="siteCanvas"></div>
     </div>
   </section>
 </main>
 
+<!-- Printable Brand Copy Tearsheet (Populated Dynamically Before Print) -->
+<div id="printTearsheet"></div>
+
 <div class="modal-backdrop" id="manifestModal">
   <div class="modal-panel">
     <div class="modal-header">
-      <h3>EOLO Studios — Approved Copy Manifest</h3>
+      <h3>EOLO Studios — Approved Modular Copy Manifest</h3>
       <button onclick="closeManifest()">Close</button>
     </div>
     <div class="modal-body">
@@ -746,234 +1078,365 @@
 <div class="toast" id="toast">Copied to clipboard</div>
 
 <script>
-const SITE_DATA = [
+const CHRONOLOGICAL_PRESS = [
+  ['12 / 2020', 'Faddy Magazine', 'Editorial Placement'],
+  ['04 / 2021', 'PUMP Magazine', 'Editorial Feature'],
+  ['04 / 2021', 'Salt Magazine', 'Editorial Feature'],
+  ['05 / 2021', 'FV Magazine', 'Editorial Feature'],
+  ['06 / 2021', 'Roll Up Magazine (Issue 077)', 'Editorial Feature'],
+  ['06 / 2021', 'MOB Journal', 'Editorial Feature'],
+  ['06 / 2021', 'Mirage Magazine', 'Editorial Feature'],
+  ['07 / 2021', 'Malvie Magazine', 'Editorial Feature'],
+  ['07 / 2021', 'GMARO Magazine', 'Editorial Feature'],
+  ['08 / 2021', 'Vigour Magazine', 'Editorial Feature'],
+  ['08 / 2021', 'L’Officiel', 'Editorial Placement'],
+  ['11 / 2021', 'Moevir Paris', 'Editorial Feature'],
+  ['12 / 2021', 'Moevir Paris', 'Editorial Feature'],
+  ['12 / 2021', 'Harper’s Bazaar', 'Editorial Placement (Olivia Brower)'],
+  ['12 / 2021', 'Glamour Bulgaria', 'Editorial Feature'],
+  ['2021', 'Schön! Magazine', 'Custom Dress & Corset (Alice Glass)'],
+  ['2021', 'LADYGUNN', 'Editorial Dress (LION BABE)'],
+  ['2021', 'PhotoBook Magazine', 'Wardrobe Styling (Audrey Grace Marshall)'],
+  ['2021', 'InStyle Moldova', 'Editorial Feature'],
+  ['2021', 'Marquis Magazine (40/1)', 'Editorial Feature'],
+  ['2021', 'Purple Magazine (32:46)', 'Editorial Placement'],
+  ['2021', 'Christina DeBarge — “BET”', 'Music Video Wardrobe'],
+  ['2021', 'Cathedral Tones', 'Editorial / Visual Feature'],
+  ['01 / 2022', 'L’Officiel', 'Editorial Placement'],
+  ['02 / 2022', 'L’Officiel', 'Editorial Placement'],
+  ['03 / 2022', 'DOE Magazine', 'Editorial Feature'],
+  ['03 / 2022', 'XIOX Magazine', 'Editorial Feature'],
+  ['2022', 'Paper Magazine', 'Editorial Dress (Peppermint / Slayyyter / Fish Fiorucci)'],
+  ['2022', 'BASIC Magazine (Evolution Issue)', 'Lookbook Feature (Lele Pons)'],
+  ['2019–2022', 'The Confessional Showroom (NYC)', 'Showroom Representation & Editorial Pulls'],
+  ['02 / 2023', 'Lefronte Journal', 'Editorial Feature'],
+  ['04 / 2023', 'Glamour Bulgaria', 'Editorial Feature'],
+  ['Archive', 'NOT JUST A LABEL (NJAL)', 'Verified Designer Profile']
+];
+
+const STUDIOS_DATA = [
   {
-    id: 'home',
-    navTitle: '01. Home',
-    title: 'Home — House Thesis & Service Pillars',
-    slug: '/',
-    eyebrow: 'PALM BEACH — PRIVATE ATELIER',
-    slots: [
+    studioId: 'terminal',
+    code: '00 / HOUSE DIRECTORY',
+    name: 'EOLO Studios Terminal',
+    pages: [
       {
-        id: 'H-01',
-        label: 'Primary Headline',
-        type: 'heading',
-        A: 'Architecture for the Private Wardrobe.',
-        B: 'Form, Tension, and Transformation.'
-      },
-      {
-        id: 'H-02',
-        label: 'House Thesis (Lead Description)',
-        type: 'body',
-        A: 'Operating by private appointment in Palm Beach, EOLO Studios executes bespoke couture, avant-garde bridal, and museum-grade garment engineering for an international clientele.',
-        B: 'Founded by Cristobal Eolo, the house constructs structured corsetry, sculptural tailoring, and gender-fluid silhouettes engineered to command both editorial lens and private occasion.'
-      },
-      {
-        id: 'H-03A',
-        label: 'Pillar 01 — Bespoke Couture',
-        type: 'pillar',
-        pillarTitle: '01 / BESPOKE COUTURE',
-        A: 'Private Commissions. One-of-one eveningwear, structured corsets, and tailored jackets drafted from scratch to exact anatomical measurements across multiple fittings.',
-        B: 'Sculptural Silhouettes. Transformative garments built around internal corsetry, dramatic proportion, and feminine energy—engineered for stage, red carpet, and private collection.'
-      },
-      {
-        id: 'H-03B',
-        label: 'Pillar 02 — Avant-Garde Bridal',
-        type: 'pillar',
-        pillarTitle: '02 / AVANT-GARDE BRIDAL',
-        A: 'Bespoke Bridal. Architectural gowns and ceremonial ensembles conceived in complete discretion, pairing classical hand-finishing with uncompromising modern structure.',
-        B: 'Unconventional Ceremony. Non-traditional bridal architecture that rejects standard silhouettes in favor of bold corsetry, sculpted drape, and enduring heirloom construction.'
-      },
-      {
-        id: 'H-03C',
-        label: 'Pillar 03 — Archival Alterations',
-        type: 'pillar',
-        pillarTitle: '03 / ARCHIVAL ALTERATIONS',
-        A: 'Wardrobe Stewardship. Precision structural tailoring, heirloom restoration, and complex fit recalibration for couture and high-value luxury garments.',
-        B: 'Garment Engineering. Anatomical re-proportioning, internal boning adjustments, and structural preservation executed with atelier-level discipline.'
-      },
-      {
-        id: 'H-04',
-        label: 'Primary Callout / CTA',
-        type: 'cta',
-        A: 'Request a Private Consultation',
-        B: 'Enter the Archive & Commissions'
+        id: 't-gateway',
+        navTitle: 'Directory Gateway',
+        title: 'House Terminal — Tri-Studio Orientation',
+        slug: '/',
+        eyebrow: 'EOLO STUDIOS — PALM BEACH & NEW YORK',
+        previewType: 'terminal',
+        slots: [
+          {
+            id: 'T-01',
+            label: 'Terminal Heading',
+            type: 'heading',
+            A: 'Three Disciplines. One House.',
+            B: 'EOLO Studios: House Directory.'
+          },
+          {
+            id: 'T-02',
+            label: 'Orientation Thesis',
+            type: 'body',
+            A: 'Operating from a private creative bunker in Palm Beach, EOLO Studios divides its practice across three distinct divisions: custom couture commissions, avant-garde bridal architecture, and museum-grade wardrobe stewardship.',
+            B: 'Select a studio division below to enter bespoke garment engineering, ceremonial design, or private archival alterations—each governed by anatomical pattern drafting and direct collaboration with Cristobal Eolo.'
+          },
+          {
+            id: 'T-03A',
+            label: 'Division 01 Card — Bespoke Couture',
+            type: 'card',
+            cardTitle: 'Studio 01 / Bespoke Couture',
+            cardCta: 'Enter Couture Studio',
+            A: 'One-of-one eveningwear, internal corsetry, and structured silhouettes drafted for private collection and international stage.',
+            B: 'Sculptural garment engineering and gender-fluid tailoring built around dramatic proportion and hand-finished structure.'
+          },
+          {
+            id: 'T-03B',
+            label: 'Division 02 Card — Avant-Garde Bridal',
+            type: 'card',
+            cardTitle: 'Studio 02 / Bridal Architecture',
+            cardCta: 'Enter Bridal Studio',
+            A: 'Ceremonial gowns and private trousseau ensembles conceived in complete discretion across personal fittings.',
+            B: 'Unconventional bridal silhouettes pairing classical corsetry and sculpted drape with uncompromising modern line.'
+          },
+          {
+            id: 'T-03C',
+            label: 'Division 03 Card — Archival Alterations',
+            type: 'card',
+            cardTitle: 'Studio 03 / Wardrobe Stewardship',
+            cardCta: 'Enter Alterations Studio',
+            A: 'Precision structural tailoring, heirloom restoration, and anatomical recalibration for high-value wardrobes.',
+            B: 'Atelier-grade internal boning adjustments, fit re-engineering, and garment preservation for collectors.'
+          },
+          {
+            id: 'T-04',
+            label: 'Terminal Footer Callout',
+            type: 'cta',
+            A: 'Schedule a Private Orientation',
+            B: 'Direct House Inquiries'
+          }
+        ]
       }
-    ],
-    locked: null
+    ]
   },
   {
-    id: 'atelier',
-    navTitle: '02. The Atelier',
-    title: 'The Atelier — Sanctuary & Practice',
-    slug: '/atelier',
-    eyebrow: 'THE ATELIER — PALM BEACH',
-    slots: [
+    studioId: 'couture',
+    code: 'STUDIO 01',
+    name: 'Bespoke Couture & Press',
+    pages: [
       {
-        id: 'A-01',
-        label: 'Page Heading',
-        type: 'heading',
-        A: 'A Discreet Sanctuary in Palm Beach.',
-        B: 'The Practice of Cristobal Eolo.'
+        id: 'c-overview',
+        navTitle: '01. Couture & Process',
+        title: 'Studio 01 — Bespoke Couture & Atelier Process',
+        slug: '/couture',
+        eyebrow: 'STUDIO 01 — BESPOKE COUTURE',
+        previewType: 'studio',
+        slots: [
+          {
+            id: 'C-01',
+            label: 'Studio Heading',
+            type: 'heading',
+            A: 'Bespoke Couture & Sculptural Tailoring.',
+            B: 'Form, Tension, and Transformation.'
+          },
+          {
+            id: 'C-02',
+            label: 'Studio Thesis',
+            type: 'body',
+            A: 'Drafted from scratch to exact anatomical measurements, each commission balances internal corsetry with fluid, hand-finished textiles for private clients and performers.',
+            B: 'Rooted in visual art and feminine energy, Cristobal Eolo constructs transformative silhouettes engineered to command both editorial lens and private occasion.'
+          },
+          {
+            id: 'C-P1',
+            label: 'Process Step 01 (Pattern & Toile)',
+            type: 'step',
+            stepCode: 'STEP 01 / ANATOMICAL DRAFTING',
+            A: 'Measurements & Muslin Toile. Personal consultation in Palm Beach or New York to establish silhouette, fabric swatches, and custom pattern blocks.',
+            B: 'Structural Blueprint. Anatomical mapping and steel-boned corset engineering tested in raw cotton toile before cutting final yardage.'
+          },
+          {
+            id: 'C-P2',
+            label: 'Process Step 02 (Construction)',
+            type: 'step',
+            stepCode: 'STEP 02 / ATELIER EXECUTION',
+            A: 'Bespoke Fittings. Iterative live fittings to refine posture, bias-cut tension, and internal support.',
+            B: 'Sculptural Assembly. Hand-basted horsehair canvas, silk faille rigging, and precision seam architecture.'
+          },
+          {
+            id: 'C-P3',
+            label: 'Process Step 03 (Delivery)',
+            type: 'step',
+            stepCode: 'STEP 03 / ARCHIVAL FINISH',
+            A: 'Hand-Finished Delivery. Final pressing, garment bag archiving, and private handover.',
+            B: 'Heirloom Completion. Signed interior house label and numbered entry into the EOLO Studios archive.'
+          },
+          {
+            id: 'C-03',
+            label: 'Couture Callout / CTA',
+            type: 'cta',
+            A: 'Commission a Bespoke Piece',
+            B: 'Request Showroom Pull or VIP Dressing'
+          }
+        ]
       },
       {
-        id: 'A-02',
-        label: 'Atelier Narrative (Lead Description)',
-        type: 'body',
-        A: 'Conceived as a quiet creative bunker away from retail corridors, EOLO Studios offers one-on-one garment development and private wardrobe stewardship. Every commission begins with anatomical pattern drafting, fabric sourcing, and direct collaboration with Cristobal Gonzalez from muslin toile to final hand-finished stitch.',
-        B: 'Rooted in visual art and structural garment construction, Cristobal Eolo approaches dressmaking as bodily transformation. Inspired by feminine strength and unrestricted by gender conventions, the atelier balances romanticism with sharp, disciplined tailoring.'
-      },
-      {
-        id: 'A-03',
-        label: 'Studio Process Callout',
-        type: 'cta',
-        A: 'Private Fittings — Palm Beach & New York by Appointment',
-        B: 'Bespoke Pattern Drafting, Internal Corsetry & Hand-Finishing'
+        id: 'c-press',
+        navTitle: '02. Press & Archive Index',
+        title: 'Chronological Editorial & Showroom Record',
+        slug: '/press',
+        eyebrow: 'VERIFIED EDITORIAL RECORD (2020–2023)',
+        previewType: 'press',
+        slots: [
+          {
+            id: 'P-01',
+            label: 'Press Page Heading',
+            type: 'heading',
+            A: 'Selected Editorial & Showroom Record.',
+            B: 'Chronological Press & Visual Archive.'
+          },
+          {
+            id: 'P-02',
+            label: 'Press Context',
+            type: 'body',
+            A: 'Garments by Cristobal Eolo have been commissioned by recording artists and pulled by international stylists through The Confessional Showroom in New York.',
+            B: 'A chronological index of international print placements, music video commissions, and showroom pulls documented between 2020 and 2023.'
+          },
+          {
+            id: 'P-03',
+            label: 'Archive Plate Caption Style',
+            type: 'caption',
+            A: 'ARCHIVE PLATE — Custom Structured Corset & Silk Faille (Worn by Alice Glass, Schön! Magazine, 2021)',
+            B: 'FIG. 01 — Editorial Dress, Paper Magazine (2022) • The Confessional Showroom Pull'
+          },
+          {
+            id: 'P-04',
+            label: 'Press Callout / CTA',
+            type: 'cta',
+            A: 'Editorial & Showroom Inquiries',
+            B: 'Explore the Visual Archive'
+          }
+        ],
+        lockedPress: true
       }
-    ],
-    locked: {
-      id: 'A-04',
-      label: 'Fixed House Anchor (Locked)',
-      items: [
-        'Location & Access: Palm Beach, Florida — Private Appointments Only',
-        'Direct Atelier Contact: cristobal.eolo@cristobaleolo.com'
-      ]
-    }
+    ]
   },
   {
-    id: 'archive',
-    navTitle: '03. The Archive',
-    title: 'The Archive — Selected Works',
-    slug: '/archive',
-    eyebrow: 'THE ARCHIVE — INDEX',
-    slots: [
+    studioId: 'bridal',
+    code: 'STUDIO 02',
+    name: 'Avant-Garde Bridal',
+    pages: [
       {
-        id: 'AR-01',
-        label: 'Page Heading',
-        type: 'heading',
-        A: 'Selected Works & Studies.',
-        B: 'The Visual Archive.'
-      },
-      {
-        id: 'AR-02',
-        label: 'Archive Introduction',
-        type: 'body',
-        A: 'An index of custom corsets, structured jackets, and sculptural gowns produced within the atelier. Select silhouettes remain available for private commission in custom fabrications.',
-        B: 'Signature silhouettes documented across international print editions and showroom pulls—from custom corsetry to sharp editorial tailoring.'
-      },
-      {
-        id: 'AR-03',
-        label: 'Plate Caption Convention',
-        type: 'caption',
-        A: 'ARCHIVE NO. 01 — Structured Boned Corset, Silk Faille & Steel Busk (Private Commission)',
-        B: 'PLATE 01 — Custom Dress & Corset, Worn by Alice Glass for Schön! Magazine'
-      },
-      {
-        id: 'AR-04',
-        label: 'Archive Callout / CTA',
-        type: 'cta',
-        A: 'Inquire Regarding Custom Fabrication',
-        B: 'Request Showroom Pull or Commission'
+        id: 'b-overview',
+        navTitle: '01. Bridal & Process',
+        title: 'Studio 02 — Avant-Garde Bridal & Ceremony',
+        slug: '/bridal',
+        eyebrow: 'STUDIO 02 — CEREMONIAL ARCHITECTURE',
+        previewType: 'studio',
+        slots: [
+          {
+            id: 'B-01',
+            label: 'Bridal Heading',
+            type: 'heading',
+            A: 'Bespoke Bridal & Ceremonial Form.',
+            B: 'Unconventional Bridal Architecture.'
+          },
+          {
+            id: 'B-02',
+            label: 'Bridal Thesis',
+            type: 'body',
+            A: 'Conceived in complete discretion in Palm Beach, EOLO Studios designs one-of-one bridal gowns and rehearsal ensembles pairing classical hand-finishing with modern structure.',
+            B: 'Rejecting conventional bridal templates in favor of sculpted corsetry, architectural drape, and enduring heirloom construction built around the wearer.'
+          },
+          {
+            id: 'B-P1',
+            label: 'Bridal Process 01 (Concept)',
+            type: 'step',
+            stepCode: 'PHASE 01 / PRIVATE DIALOGUE',
+            A: 'Silhouette & Textile Curation. Private studio appointment to review silk weights, French laces, and structural sketches.',
+            B: 'Architectural Study. Proportion trials and internal corset engineering tailored to ceremony movement.'
+          },
+          {
+            id: 'B-P2',
+            label: 'Bridal Process 02 (Fittings)',
+            type: 'step',
+            stepCode: 'PHASE 02 / TOILE & FITTING',
+            A: 'Three-Stage Fitting Cadence. Muslin prototype followed by silk fittings to calibrate bustier tension and train drape.',
+            B: 'Precision Sculpting. Hand-pinned drape adjustments and custom boning channels engineered for effortless posture.'
+          },
+          {
+            id: 'B-P3',
+            label: 'Bridal Process 03 (Heirloom)',
+            type: 'step',
+            stepCode: 'PHASE 03 / CEREMONIAL HANDOVER',
+            A: 'Final Pressing & Preservation. Delivered in museum-grade cotton garment housing prior to travel or ceremony.',
+            B: 'Post-Ceremony Archiving. Optional structural conversion or heirloom preservation by the atelier.'
+          },
+          {
+            id: 'B-03',
+            label: 'Bridal Callout / CTA',
+            type: 'cta',
+            A: 'Request a Private Bridal Appointment',
+            B: 'Inquire Regarding Bridal Commissions'
+          }
+        ]
       }
-    ],
-    locked: null
+    ]
   },
   {
-    id: 'press',
-    navTitle: '04. Press & Showroom',
-    title: 'Press & Showroom — Verified Record',
-    slug: '/press',
-    eyebrow: 'PRESS & SHOWROOM RECORD',
-    slots: [
+    studioId: 'alterations',
+    code: 'STUDIO 03',
+    name: 'Archival Alterations',
+    pages: [
       {
-        id: 'P-01',
-        label: 'Page Heading',
-        type: 'heading',
-        A: 'Selected Editorial & Showroom Record.',
-        B: 'Press, Talent & Showroom Archive.'
-      },
-      {
-        id: 'P-02',
-        label: 'Editorial Context (Lead Description)',
-        type: 'body',
-        A: 'Garments by Cristobal Eolo have been commissioned by recording artists and pulled by international stylists through The Confessional Showroom in New York.',
-        B: 'Documented across international print publications, the house’s corsetry and tailored silhouettes bridge private couture and high-impact editorial styling.'
-      },
-      {
-        id: 'P-04',
-        label: 'Press & Showroom Callout',
-        type: 'cta',
-        A: 'Showroom Pulls via The Confessional Showroom (NYC)',
-        B: 'Direct Editorial & VIP Dressing Inquiries'
+        id: 'al-overview',
+        navTitle: '01. Stewardship & Intake',
+        title: 'Studio 03 — Archival Alterations & Wardrobe Stewardship',
+        slug: '/alterations',
+        eyebrow: 'STUDIO 03 — WARDROBE STEWARDSHIP',
+        previewType: 'inquire',
+        slots: [
+          {
+            id: 'AL-01',
+            label: 'Alterations Heading',
+            type: 'heading',
+            A: 'Wardrobe Stewardship & Archival Tailoring.',
+            B: 'Precision Garment Engineering.'
+          },
+          {
+            id: 'AL-02',
+            label: 'Alterations Thesis',
+            type: 'body',
+            A: 'Serving Worth Avenue collectors and private wardrobes, the atelier executes complex structural tailoring, heirloom restoration, and fit recalibration for runway and couture pieces.',
+            B: 'Anatomical re-proportioning, internal boning replacement, and delicate silk/lace reconstruction performed with master-couturier discipline.'
+          },
+          {
+            id: 'AL-P1',
+            label: 'Stewardship Principle 01',
+            type: 'step',
+            stepCode: '01 / STRUCTURAL ASSESSMENT',
+            A: 'Garment Inspection. Evaluation of seam allowances, internal canvassing, and original house construction.',
+            B: 'Diagnostic Pinning. Live fitting to map balance, shoulder pitch, and waist suppression without disturbing original drape.'
+          },
+          {
+            id: 'AL-P2',
+            label: 'Stewardship Principle 02',
+            type: 'step',
+            stepCode: '02 / INVISIBLE INTERVENTION',
+            A: 'Original Stitch Matching. Hand-finished hems, French seams, and invisible closures matched to the originating house.',
+            B: 'Internal Reinforcement. Upgrading vintage or delicate eveningwear with custom stays and discreet support.'
+          },
+          {
+            id: 'AL-P3',
+            label: 'Stewardship Principle 03',
+            type: 'step',
+            stepCode: '03 / PRIVATE DISCRETION',
+            A: 'By-Appointment Handling. Insured in-studio care in Palm Beach with itemized workshop estimates.',
+            B: 'Rapid Wardrobe Readiness. Coordinated fittings for Palm Beach season, gala calendars, and travel.'
+          },
+          {
+            id: 'AL-03',
+            label: 'Intake Form CTA',
+            type: 'cta',
+            A: 'Book a Private Fitting & Intake',
+            B: 'Submit Wardrobe Inquiry'
+          }
+        ]
       }
-    ],
-    locked: {
-      id: 'P-03',
-      label: 'Verified Editorial Placements (Locked)',
-      rows: [
-        ['Lele Pons', 'BASIC Magazine (Evolution Issue)', 'Lookbook Feature • 2022'],
-        ['Fish Fiorucci', 'Paper Magazine', 'Editorial Dress • 2022'],
-        ['Alice Glass', 'Schön! Magazine', 'Custom Dress & Corset • 2021'],
-        ['Olivia Brower', 'Harper’s Bazaar Vietnam', 'Tailored Jacket • 2021'],
-        ['LION BABE', 'LADYGUNN', 'Editorial Dress • 2021'],
-        ['Audrey Grace Marshall', 'PhotoBook Magazine', 'Wardrobe Styling • 2021']
-      ]
-    }
-  },
-  {
-    id: 'inquire',
-    navTitle: '05. Inquire',
-    title: 'Inquire — Private Appointments & Pulls',
-    slug: '/inquire',
-    eyebrow: 'INQUIRE — PRIVATE ACCESS',
-    slots: [
-      {
-        id: 'I-01',
-        label: 'Page Heading',
-        type: 'heading',
-        A: 'Private Appointments.',
-        B: 'Commissions & Editorial Pulls.'
-      },
-      {
-        id: 'I-02',
-        label: 'Intake Guidance (Lead Description)',
-        type: 'body',
-        A: 'The studio receives clients in Palm Beach and New York strictly by appointment. Direct bespoke couture, bridal, and archival alteration inquiries below.',
-        B: 'For bespoke wardrobe commissions, VIP dressing, or showroom pull requests, submit project parameters, target dates, and fitting location below.'
-      },
-      {
-        id: 'I-03',
-        label: 'Form Submit Button / Callout',
-        type: 'cta',
-        A: 'Submit Private Inquiry',
-        B: 'Request Studio Appointment'
-      }
-    ],
-    locked: {
-      id: 'I-04',
-      label: 'Fixed Contact & Intake Fields (Locked)',
-      items: [
-        'Direct Email: cristobal.eolo@cristobaleolo.com',
-        'Inquiry Categories: Bespoke Couture • Avant-Garde Bridal • Archival Alterations • Editorial / Showroom Pull',
-        'Form Fields: Name • Email • Nature of Inquiry • Target Date • Preferred Location (Palm Beach / New York / Virtual)'
-      ]
-    }
+    ]
   }
 ];
 
-let activePageId = 'home';
+let activeStudioId = 'terminal';
+let activePageId = 't-gateway';
 let selections = {};
 
-// Initialize defaults to Option A
-SITE_DATA.forEach(page => {
-  page.slots.forEach(slot => {
-    selections[slot.id] = 'A';
+// Default all slots to Option A
+STUDIOS_DATA.forEach(studio => {
+  studio.pages.forEach(page => {
+    page.slots.forEach(slot => {
+      selections[slot.id] = 'A';
+    });
   });
 });
 
-function renderTabs() {
+function renderStudioBar() {
+  const bar = document.getElementById('studioBar');
+  bar.innerHTML = STUDIOS_DATA.map(st => {
+    const isActive = st.studioId === activeStudioId;
+    return `
+      <button class="studio-btn ${isActive ? 'active' : ''}" onclick="switchStudio('${st.studioId}')">
+        <span class="studio-code">${st.code}</span>
+        <span class="studio-name">${st.name}</span>
+      </button>
+    `;
+  }).join('');
+}
+
+function renderPageTabs() {
+  const studio = STUDIOS_DATA.find(s => s.studioId === activeStudioId);
   const container = document.getElementById('pageTabs');
-  container.innerHTML = SITE_DATA.map(page => {
+  container.innerHTML = studio.pages.map(page => {
     const isActive = page.id === activePageId;
     const summary = page.slots.map(s => selections[s.id]).join('');
     return `
@@ -984,8 +1447,23 @@ function renderTabs() {
   }).join('');
 }
 
+function getActivePage() {
+  const studio = STUDIOS_DATA.find(s => s.studioId === activeStudioId);
+  return studio.pages.find(p => p.id === activePageId) || studio.pages[0];
+}
+
+function getSlotText(slotId) {
+  for (const st of STUDIOS_DATA) {
+    for (const pg of st.pages) {
+      const slot = pg.slots.find(s => s.id === slotId);
+      if (slot) return slot[selections[slotId]];
+    }
+  }
+  return '';
+}
+
 function renderMenu() {
-  const page = SITE_DATA.find(p => p.id === activePageId);
+  const page = getActivePage();
   const pane = document.getElementById('menuPane');
 
   let slotsHtml = page.slots.map(slot => {
@@ -1017,150 +1495,156 @@ function renderMenu() {
     `;
   }).join('');
 
-  let lockedHtml = '';
-  if (page.locked) {
-    if (page.locked.items) {
-      lockedHtml = `
-        <div class="slot-card">
-          <div class="slot-header">
-            <span class="slot-id">SLOT ${page.locked.id}</span>
-            <span class="slot-label">${page.locked.label}</span>
-          </div>
-          <div class="locked-block">
-            <ul>${page.locked.items.map(i => `<li>${i}</li>`).join('')}</ul>
-          </div>
+  let pressLockedHtml = '';
+  if (page.lockedPress) {
+    pressLockedHtml = `
+      <div class="slot-card">
+        <div class="slot-header">
+          <span class="slot-id">LOCKED INDEX</span>
+          <span class="slot-label">Chronological Editorial Captions (2020–2023 • Links Ready for Cris)</span>
         </div>
-      `;
-    } else if (page.locked.rows) {
-      lockedHtml = `
-        <div class="slot-card">
-          <div class="slot-header">
-            <span class="slot-id">SLOT ${page.locked.id}</span>
-            <span class="slot-label">${page.locked.label}</span>
-          </div>
-          <div class="locked-block">
-            <ul>${page.locked.rows.map(r => `<li><strong>${r[0]}</strong> — <em>${r[1]}</em> (${r[2]})</li>`).join('')}</ul>
-          </div>
+        <div class="locked-block">
+          <ul>
+            ${CHRONOLOGICAL_PRESS.map(r => `<li><strong>${r[0]}</strong> — <em>${r[1]}</em> — ${r[2]}</li>`).join('')}
+          </ul>
         </div>
-      `;
-    }
+      </div>
+    `;
   }
 
   pane.innerHTML = `
     <div class="page-meta-bar">
       <h2>${page.title}</h2>
-      <span class="page-slug">cristobaleolo.com${page.slug}</span>
+      <span class="page-slug">eolostudios.com${page.slug}</span>
     </div>
     ${slotsHtml}
-    ${lockedHtml}
+    ${pressLockedHtml}
   `;
 }
 
-function getSlotText(slotId) {
-  for (const page of SITE_DATA) {
-    const slot = page.slots.find(s => s.id === slotId);
-    if (slot) return slot[selections[slotId]];
-  }
-  return '';
-}
-
 function renderPreview() {
-  const page = SITE_DATA.find(p => p.id === activePageId);
-  document.getElementById('browserUrl').textContent = `cristobaleolo.com${page.slug}`;
+  const page = getActivePage();
+  document.getElementById('browserUrl').textContent = `eolostudios.com${page.slug}`;
 
-  const navItems = SITE_DATA.map(p =>
-    `<span class="${p.id === activePageId ? 'current' : ''}">${p.navTitle.replace(/^\d+\.\s/, '')}</span>`
+  const topNav = STUDIOS_DATA.map(st =>
+    `<span class="${st.studioId === activeStudioId ? 'current' : ''}">${st.name}</span>`
   ).join('');
 
-  let bodyContent = '';
+  let bodyHtml = '';
 
-  if (page.id === 'home') {
-    bodyContent = `
+  if (page.previewType === 'terminal') {
+    bodyHtml = `
       <div class="site-hero">
         <div class="site-eyebrow">${page.eyebrow}</div>
-        <h1 class="site-h1">${getSlotText('H-01')}</h1>
-        <p class="site-lead">${getSlotText('H-02')}</p>
-        <div class="site-cta">${getSlotText('H-04')}</div>
+        <h1 class="site-h1">${getSlotText('T-01')}</h1>
+        <p class="site-lead">${getSlotText('T-02')}</p>
       </div>
-      <div class="site-pillars">
-        <div class="pillar-item">
-          <h4>01 / Bespoke Couture</h4>
-          <p>${getSlotText('H-03A')}</p>
+      <div class="tri-grid">
+        <div class="tri-card">
+          <div>
+            <div class="tri-card-num">DIVISION 01</div>
+            <div class="tri-card-title">Bespoke Couture</div>
+            <p class="tri-card-desc">${getSlotText('T-03A')}</p>
+          </div>
+          <div class="tri-card-link">Enter Couture →</div>
         </div>
-        <div class="pillar-item">
-          <h4>02 / Avant-Garde Bridal</h4>
-          <p>${getSlotText('H-03B')}</p>
+        <div class="tri-card">
+          <div>
+            <div class="tri-card-num">DIVISION 02</div>
+            <div class="tri-card-title">Avant-Garde Bridal</div>
+            <p class="tri-card-desc">${getSlotText('T-03B')}</p>
+          </div>
+          <div class="tri-card-link">Enter Bridal →</div>
         </div>
-        <div class="pillar-item">
-          <h4>03 / Archival Alterations</h4>
-          <p>${getSlotText('H-03C')}</p>
+        <div class="tri-card">
+          <div>
+            <div class="tri-card-num">DIVISION 03</div>
+            <div class="tri-card-title">Archival Alterations</div>
+            <p class="tri-card-desc">${getSlotText('T-03C')}</p>
+          </div>
+          <div class="tri-card-link">Enter Alterations →</div>
+        </div>
+      </div>
+      <div style="margin-bottom:1.5rem;">
+        <div class="site-cta">${getSlotText('T-04')}</div>
+      </div>
+    `;
+  } else if (page.previewType === 'studio') {
+    const prefix = activeStudioId === 'couture' ? 'C' : 'B';
+    bodyHtml = `
+      <div class="site-hero">
+        <div class="site-eyebrow">${page.eyebrow}</div>
+        <h1 class="site-h1">${getSlotText(prefix + '-01')}</h1>
+        <p class="site-lead">${getSlotText(prefix + '-02')}</p>
+        <div class="site-cta">${getSlotText(prefix + '-03')}</div>
+      </div>
+      <div class="process-strip">
+        <div class="process-step">
+          <h4>01 / PATTERN &amp; TOILE</h4>
+          <p>${getSlotText(prefix + '-P1')}</p>
+        </div>
+        <div class="process-step">
+          <h4>02 / ATELIER EXECUTION</h4>
+          <p>${getSlotText(prefix + '-P2')}</p>
+        </div>
+        <div class="process-step">
+          <h4>03 / ARCHIVAL FINISH</h4>
+          <p>${getSlotText(prefix + '-P3')}</p>
         </div>
       </div>
     `;
-  } else if (page.id === 'atelier') {
-    bodyContent = `
-      <div class="site-hero">
-        <div class="site-eyebrow">${page.eyebrow}</div>
-        <h1 class="site-h1">${getSlotText('A-01')}</h1>
-        <p class="site-lead">${getSlotText('A-02')}</p>
-        <div class="site-cta">${getSlotText('A-03')}</div>
-      </div>
-      <div class="site-plate-box">
-        <div class="plate-placeholder">Atelier Photography / Pattern Table Study</div>
-        <div class="plate-caption">PALM BEACH, FLORIDA • PRIVATE APPOINTMENTS ONLY • CRISTOBAL.EOLO@CRISTOBALEOLO.COM</div>
-      </div>
-    `;
-  } else if (page.id === 'archive') {
-    bodyContent = `
-      <div class="site-hero">
-        <div class="site-eyebrow">${page.eyebrow}</div>
-        <h1 class="site-h1">${getSlotText('AR-01')}</h1>
-        <p class="site-lead">${getSlotText('AR-02')}</p>
-      </div>
-      <div class="site-plate-box">
-        <div class="plate-placeholder">Monochrome Lookbook Plate [3:4 Vertical]</div>
-        <div class="plate-caption">${getSlotText('AR-03')}</div>
-      </div>
-      <div style="margin-bottom:2rem;">
-        <div class="site-cta">${getSlotText('AR-04')}</div>
-      </div>
-    `;
-  } else if (page.id === 'press') {
-    const rows = page.locked.rows.map(r => `
+  } else if (page.previewType === 'press') {
+    const rowsHtml = CHRONOLOGICAL_PRESS.map(r => `
       <tr>
         <td>${r[0]}</td>
         <td>${r[1]}</td>
         <td>${r[2]}</td>
       </tr>
     `).join('');
-    bodyContent = `
-      <div class="site-hero" style="margin-bottom:1.5rem;">
+    bodyHtml = `
+      <div class="site-hero" style="margin-bottom:1.25rem;">
         <div class="site-eyebrow">${page.eyebrow}</div>
         <h1 class="site-h1">${getSlotText('P-01')}</h1>
         <p class="site-lead">${getSlotText('P-02')}</p>
       </div>
-      <table class="press-table">
-        <tbody>${rows}</tbody>
-      </table>
-      <div style="margin-bottom:2rem;">
+      <div class="site-plate-box" style="margin-bottom:1.25rem;">
+        <div class="plate-placeholder" style="height:85px;">Editorial Tearsheet / Monochrome Plate</div>
+        <div class="plate-caption">${getSlotText('P-03')}</div>
+      </div>
+      <div class="press-scroll">
+        <table class="press-table"><tbody>${rowsHtml}</tbody></table>
+      </div>
+      <div style="margin-bottom:1.25rem;">
         <div class="site-cta">${getSlotText('P-04')}</div>
       </div>
     `;
-  } else if (page.id === 'inquire') {
-    bodyContent = `
-      <div class="site-hero" style="margin-bottom:1.5rem;">
+  } else if (page.previewType === 'inquire') {
+    bodyHtml = `
+      <div class="site-hero" style="margin-bottom:1.25rem;">
         <div class="site-eyebrow">${page.eyebrow}</div>
-        <h1 class="site-h1">${getSlotText('I-01')}</h1>
-        <p class="site-lead">${getSlotText('I-02')}</p>
+        <h1 class="site-h1">${getSlotText('AL-01')}</h1>
+        <p class="site-lead">${getSlotText('AL-02')}</p>
+      </div>
+      <div class="process-strip">
+        <div class="process-step">
+          <h4>01 / ASSESSMENT</h4>
+          <p>${getSlotText('AL-P1')}</p>
+        </div>
+        <div class="process-step">
+          <h4>02 / INTERVENTION</h4>
+          <p>${getSlotText('AL-P2')}</p>
+        </div>
+        <div class="process-step">
+          <h4>03 / DISCRETION</h4>
+          <p>${getSlotText('AL-P3')}</p>
+        </div>
       </div>
       <div class="form-mock">
-        <div class="form-field-mock">Name</div>
-        <div class="form-field-mock">Email Address</div>
-        <div class="form-field-mock">Nature of Inquiry (Couture / Bridal / Alterations / Pull)</div>
-        <div class="form-field-mock">Target Date &amp; Fitting City (Palm Beach / NYC)</div>
+        <div class="form-field-mock">Client Name &amp; Contact</div>
+        <div class="form-field-mock">Garment House / Description &amp; Target Date</div>
       </div>
-      <div style="margin-bottom:2rem;">
-        <div class="site-cta">${getSlotText('I-03')}</div>
+      <div style="margin-bottom:1.25rem;">
+        <div class="site-cta">${getSlotText('AL-03')}</div>
       </div>
     `;
   }
@@ -1169,37 +1653,47 @@ function renderPreview() {
     <div>
       <div class="site-nav">
         <strong>EOLO STUDIOS</strong>
-        <div class="site-nav-links">${navItems}</div>
+        <div class="site-nav-links">${topNav}</div>
       </div>
-      ${bodyContent}
+      ${bodyHtml}
     </div>
     <div class="site-footer">
-      <span>EOLO STUDIOS — PALM BEACH</span>
+      <span>EOLO STUDIOS — PALM BEACH &amp; NYC</span>
       <span>CRISTOBAL.EOLO@CRISTOBALEOLO.COM</span>
     </div>
   `;
 }
 
+function switchStudio(studioId) {
+  activeStudioId = studioId;
+  const studio = STUDIOS_DATA.find(s => s.studioId === studioId);
+  activePageId = studio.pages[0].id;
+  renderStudioBar();
+  renderPageTabs();
+  renderMenu();
+  renderPreview();
+}
+
 function switchPage(pageId) {
   activePageId = pageId;
-  renderTabs();
+  renderPageTabs();
   renderMenu();
   renderPreview();
 }
 
 function selectOption(slotId, option) {
   selections[slotId] = option;
-  renderTabs();
+  renderPageTabs();
   renderMenu();
   renderPreview();
 }
 
 function applyPreset(option) {
   Object.keys(selections).forEach(k => selections[k] = option);
-  renderTabs();
+  renderPageTabs();
   renderMenu();
   renderPreview();
-  showToast(`Applied Option ${option} across all 5 pages`);
+  showToast(`Applied Option ${option} across all three studios`);
 }
 
 function setPreviewTheme(mode) {
@@ -1217,35 +1711,134 @@ function setPreviewTheme(mode) {
   }
 }
 
+/* Build Print-Ready Monochrome Tearsheet with Dark-Red Outlined Selections */
+function buildPrintTearsheet() {
+  const dateStr = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  let html = `
+    <div class="print-header">
+      <div>
+        <div class="print-title">EOLO STUDIOS</div>
+        <div style="font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;margin-top:0.25rem;">Approved Brand Copy &amp; Architecture Sheet</div>
+      </div>
+      <div class="print-meta">
+        DESIGNER: CRISTOBAL EOLO<br/>
+        DOMAINS: EOLOSTUDIOS.COM / CRISTOBALEOLO.COM<br/>
+        PRINTED: ${dateStr.toUpperCase()}
+      </div>
+    </div>
+  `;
+
+  STUDIOS_DATA.forEach(studio => {
+    html += `
+      <div class="print-studio-section">
+        <div class="print-studio-banner">
+          <h3>${studio.name}</h3>
+          <span>${studio.code}</span>
+        </div>
+    `;
+    studio.pages.forEach(page => {
+      html += `
+        <div class="print-page-group">
+          <div class="print-page-title">${page.title} — eolostudios.com${page.slug}</div>
+      `;
+      page.slots.forEach(slot => {
+        const picked = selections[slot.id];
+        const regLabel = picked === 'A' ? 'OPTION A — WORTH AVE SANCTUARY' : 'OPTION B — AVANT-GARDE ATELIER';
+        const copyClass = slot.type === 'heading' ? 'is-h' : '';
+        html += `
+          <div class="print-slot-item">
+            <div class="print-slot-meta">
+              <span>[SELECTED] SLOT ${slot.id} • ${slot.label}</span>
+              <span>${regLabel}</span>
+            </div>
+            <div class="print-slot-copy ${copyClass}">${slot[picked]}</div>
+          </div>
+        `;
+      });
+      html += `</div>`;
+    });
+    html += `</div>`;
+  });
+
+  html += `
+    <div class="print-press-section">
+      <div class="print-studio-banner">
+        <h3>Chronological Editorial &amp; Showroom Index (2020–2023)</h3>
+        <span>ATTACH URLS IN SQUARESPACE</span>
+      </div>
+      <table class="print-press-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Publication / House</th>
+            <th>Feature / Credit</th>
+            <th>Squarespace Link</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${CHRONOLOGICAL_PRESS.map(r => `
+            <tr>
+              <td>${r[0]}</td>
+              <td>${r[1]}</td>
+              <td>${r[2]}</td>
+              <td>[ ______________________ ]</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+    <div class="print-footer">
+      <span>EOLO STUDIOS — PALM BEACH &amp; NEW YORK</span>
+      <span>CRISTOBAL.EOLO@CRISTOBALEOLO.COM</span>
+    </div>
+  `;
+
+  document.getElementById('printTearsheet').innerHTML = html;
+}
+
+function printBrandCopy() {
+  buildPrintTearsheet();
+  window.print();
+}
+
 function buildManifestMarkdown() {
   const dateStr = new Date().toISOString().split('T')[0];
-  let md = `# EOLO STUDIOS — APPROVED SQUARESPACE COPY MANIFEST\n`;
-  md += `**Generated:** ${dateStr} | **Target Domain:** cristobaleolo.com / eolostudios.com\n\n`;
-  md += `## Selection Summary Key\n`;
-  SITE_DATA.forEach(p => {
-    const codes = p.slots.map(s => `${s.id}:${selections[s.id]}`).join(', ');
-    md += `- **${p.navTitle} (${p.slug}):** ${codes}\n`;
-  });
-  md += `\n---\n\n`;
+  let md = `# EOLO STUDIOS — TRI-STUDIO APPROVED COPY MANIFEST
+`;
+  md += `**Generated:** ${dateStr} | **Domains:** eolostudios.com / cristobaleolo.com
 
-  SITE_DATA.forEach(page => {
-    md += `## ${page.title} (\`${page.slug}\`)\n\n`;
-    page.slots.forEach(slot => {
-      const picked = selections[slot.id];
-      const label = picked === 'A' ? 'Worth Ave Sanctuary' : 'Avant-Garde Atelier';
-      md += `### [${slot.id} — Option ${picked} (${label})] ${slot.label}\n`;
-      md += `${slot[picked]}\n\n`;
+`;
+
+  STUDIOS_DATA.forEach(studio => {
+    md += `## ${studio.code}: ${studio.name}
+
+`;
+    studio.pages.forEach(page => {
+      md += `### ${page.title} (\`${page.slug}\`)
+`;
+      page.slots.forEach(slot => {
+        const picked = selections[slot.id];
+        const label = picked === 'A' ? 'Worth Ave Sanctuary' : 'Avant-Garde Atelier';
+        md += `- **[${slot.id} — Option ${picked} (${label})] ${slot.label}:** ${slot[picked]}
+`;
+      });
+      md += `
+`;
     });
-    if (page.locked) {
-      md += `### [${page.locked.id} — Locked] ${page.locked.label}\n`;
-      if (page.locked.items) {
-        page.locked.items.forEach(i => md += `- ${i}\n`);
-      } else if (page.locked.rows) {
-        page.locked.rows.forEach(r => md += `- **${r[0]}** — *${r[1]}* (${r[2]})\n`);
-      }
-      md += `\n`;
-    }
   });
+
+  md += `---
+
+## Chronological Editorial & Press Captions (2020–2023)
+`;
+  md += `*(Links to be attached by Cristobal inside Squarespace)*
+
+`;
+  CHRONOLOGICAL_PRESS.forEach(r => {
+    md += `- **${r[0]}** — *${r[1]}* — ${r[2]}
+`;
+  });
+
   return md;
 }
 
@@ -1255,20 +1848,32 @@ function buildManifestJSON() {
     designer: 'Cristobal Eolo (Cristobal Gonzalez)',
     exportedAt: new Date().toISOString(),
     selections: { ...selections },
-    pages: {}
+    studios: {},
+    chronologicalPress: CHRONOLOGICAL_PRESS.map(r => ({
+      date: r[0],
+      publication: r[1],
+      caption: r[2],
+      url: ''
+    }))
   };
-  SITE_DATA.forEach(page => {
-    payload.pages[page.id] = {
-      slug: page.slug,
-      slots: {}
+  STUDIOS_DATA.forEach(studio => {
+    payload.studios[studio.studioId] = {
+      name: studio.name,
+      pages: {}
     };
-    page.slots.forEach(slot => {
-      const picked = selections[slot.id];
-      payload.pages[page.id].slots[slot.id] = {
-        label: slot.label,
-        selectedOption: picked,
-        copy: slot[picked]
+    studio.pages.forEach(page => {
+      payload.studios[studio.studioId].pages[page.id] = {
+        slug: page.slug,
+        slots: {}
       };
+      page.slots.forEach(slot => {
+        const picked = selections[slot.id];
+        payload.studios[studio.studioId].pages[page.id].slots[slot.id] = {
+          label: slot.label,
+          selectedOption: picked,
+          copy: slot[picked]
+        };
+      });
     });
   });
   return JSON.stringify(payload, null, 2);
@@ -1299,13 +1904,13 @@ function downloadFile(filename, content, mime) {
 }
 
 function downloadMarkdown() {
-  downloadFile('eolo-studios-approved-copy.md', buildManifestMarkdown(), 'text/markdown');
-  showToast('Downloaded eolo-studios-approved-copy.md');
+  downloadFile('eolo-studios-tri-studio-copy.md', buildManifestMarkdown(), 'text/markdown');
+  showToast('Downloaded eolo-studios-tri-studio-copy.md');
 }
 
 function downloadJSON() {
-  downloadFile('eolo-studios-copy-manifest.json', buildManifestJSON(), 'application/json');
-  showToast('Downloaded eolo-studios-copy-manifest.json');
+  downloadFile('eolo-studios-tri-studio-manifest.json', buildManifestJSON(), 'application/json');
+  showToast('Downloaded eolo-studios-tri-studio-manifest.json');
 }
 
 function showToast(msg) {
@@ -1316,7 +1921,8 @@ function showToast(msg) {
 }
 
 // Initial Render
-renderTabs();
+renderStudioBar();
+renderPageTabs();
 renderMenu();
 renderPreview();
 </script>
