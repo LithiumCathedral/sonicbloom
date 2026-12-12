@@ -616,10 +616,10 @@
 
           <div class="cta-box">
             <div class="cta-text">
-              <strong id="out-partner-label">Matched Partner Portal (Turing):</strong>
+              <strong id="out-partner-label">Matched Partner Portal (Turing Code &amp; LLM Lab):</strong>
               <span id="out-partner-desc">Active engineering, data, and technical RLHF evaluation roles.</span>
             </div>
-            <a id="out-partner-link" class="cta-btn" href="https://www.turing.com/" target="_blank" rel="sponsored noopener">Apply at Turing &nearr;</a>
+            <a id="out-partner-link" class="cta-btn" href="https://work.turing.com/r/lZvCS-A7-T" target="_blank" rel="sponsored noopener">Apply at Turing &nearr;</a>
           </div>
 
           <p class="calc-footnote">
@@ -689,23 +689,70 @@
     </div>
   </footer>
 
-  <script>
+<script>
     (function () {
-      const PARTNERS = {
-        turing: {
-          name: "Turing",
-          url: "https://www.turing.com/",
-          desc: "Active engineering, data, and technical RLHF evaluation roles."
+      const MICRO1_ALL = "https://refer.micro1.ai/referral/jobs?referralCode=83b4e2c1-41e9-4f4b-9b97-ed79d8e90d59&utm_source=referral&utm_medium=share&utm_campaign=job_referral";
+
+      const TRACK_PORTALS = {
+        mercor_med: {
+          name: "Mercor Health Labs",
+          cta: "Apply at Mercor",
+          url: "https://t.mercor.com/1Sxsx",
+          desc: "Clinical validation and medical specialist RLHF tracks ($60–$150+/hr)."
         },
-        mercor: {
-          name: "Mercor",
-          url: "https://mercor.com/",
-          desc: "High-band clinical, legal, financial, and STEM specialist contracts."
+        mercor_bio: {
+          name: "Mercor Clinical Network",
+          cta: "Apply at Mercor",
+          url: "https://t.mercor.com/PEfVh",
+          desc: "Life sciences, biology, and research accelerator contracts."
         },
-        micro1: {
-          name: "Micro1",
-          url: "https://www.micro1.ai/",
-          desc: "Asynchronous domain critique, creative, and editorial AI pipelines."
+        mercor_lang: {
+          name: "Mercor Language Tier",
+          cta: "Apply at Mercor",
+          url: "https://t.mercor.com/dWbN8",
+          desc: "Linguistics, audio evaluation, and communications specialist pipelines."
+        },
+        mercor_fin: {
+          name: "Mercor Finance Desk",
+          cta: "Apply at Mercor",
+          url: "https://t.mercor.com/po98d",
+          desc: "Quantitative finance, accounting, and valuation review engagements."
+        },
+        turing_vid: {
+          name: "Turing Creative & Video",
+          cta: "Apply at Turing",
+          url: "https://work.turing.com/r/HioA_ZBqOt",
+          desc: "Multimodal video, film, and visual continuity evaluation roles."
+        },
+        turing_code: {
+          name: "Turing Code & LLM Lab",
+          cta: "Apply at Turing",
+          url: "https://work.turing.com/r/lZvCS-A7-T",
+          desc: "Software engineering, LLM code evaluation, and technical RLHF pipelines."
+        },
+        mercor_data: {
+          name: "Mercor Data Ops",
+          cta: "Apply at Mercor",
+          url: "https://t.mercor.com/K13Z9",
+          desc: "Data analysis, benchmark auditing, and quantitative rubric scoring."
+        },
+        mercor_law: {
+          name: "Mercor Governance Desk",
+          cta: "Apply at Mercor",
+          url: "https://t.mercor.com/j41qe",
+          desc: "Legal reasoning, regulatory compliance, and statutory verification roles."
+        },
+        micro1_all: {
+          name: "Micro1 Specialist Pipeline",
+          cta: "Apply at Micro1",
+          url: MICRO1_ALL,
+          desc: "Asynchronous editorial, research, and domain critique contracts."
+        },
+        turing_biz: {
+          name: "Turing Business Analyst",
+          cta: "Apply at Turing",
+          url: "https://work.turing.com/r/lf3b5rqWSQ",
+          desc: "Structured business operations and analyst evaluation workflows."
         }
       };
 
@@ -774,13 +821,13 @@
         document.getElementById("out-inc-tax").textContent = "Annual Fed + State Income Tax: " + fmt(fedTax + stateTax);
         document.getElementById("out-eff-tax-rate").textContent = "Est. Effective Tax Rate: " + effTaxPct.toFixed(1) + "%";
 
-        const [, partnerKey] = elTrack.value.split("|");
-        const p = PARTNERS[partnerKey] || PARTNERS.turing;
+        const [, portalKey] = elTrack.value.split("|");
+        const p = TRACK_PORTALS[portalKey] || TRACK_PORTALS.turing_code;
         document.getElementById("out-partner-label").textContent = "Matched Partner Portal (" + p.name + "):";
         document.getElementById("out-partner-desc").textContent = p.desc;
         const link = document.getElementById("out-partner-link");
         link.href = p.url;
-        link.textContent = "Apply at " + p.name + " \u2197";
+        link.textContent = p.cta + " \u2197";
       }
 
       elTrack.addEventListener("change", () => {
@@ -798,7 +845,7 @@
       if (params.get("partner")) {
         const targetPartner = params.get("partner").toLowerCase();
         for (const opt of elTrack.options) {
-          if (opt.value.endsWith("|" + targetPartner)) {
+          if (opt.value.includes("|" + targetPartner)) {
             opt.selected = true;
             elRate.value = opt.value.split("|")[0];
             break;
@@ -811,5 +858,7 @@
       update();
     })();
   </script>
+
+  
 </body>
 </html>
