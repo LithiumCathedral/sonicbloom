@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Research Feed & Platform Updates | SonicBloom.dev</title>
-  <meta name="description" content="Read dated market briefings, RLHF rate benchmarks, technical validation notes, and platform changelogs from SonicBloom Studio.">
+  <title>Research Feed, Utilities &amp; Platform Updates | SonicBloom.dev</title>
+  <meta name="description" content="Read dated market briefings, RLHF rate benchmarks, interactive 1099 contractor calculators, technical validation notes, and platform changelogs from SonicBloom Studio.">
   <link rel="canonical" href="https://sonicbloom.dev/updates/">
 
   <!-- Google Ads Global Site Tag (Preserved) -->
@@ -28,13 +28,23 @@
     "@type": "Blog",
     "name": "SonicBloom Research Feed & Platform Updates",
     "url": "https://sonicbloom.dev/updates/",
-    "description": "Analytical dispatches, dated AI labor market briefings, RLHF evaluation methodology notes, and partner directory updates.",
+    "description": "Analytical dispatches, interactive contractor utilities, dated AI labor market briefings, RLHF evaluation methodology notes, and partner directory updates.",
     "publisher": {
       "@type": "Organization",
       "name": "SonicBloom Studio",
       "url": "https://sonicbloom.dev/"
     },
     "blogPost": [
+      {
+        "@type": "BlogPosting",
+        "headline": "1099 AI Contractor Net-Rate & Tax Reserve Calculator (2026)",
+        "url": "https://sonicbloom.dev/updates/1099-ai-rate-calculator.html",
+        "datePublished": "2026-12-12",
+        "author": {
+          "@type": "Organization",
+          "name": "SonicBloom Studio"
+        }
+      },
       {
         "@type": "BlogPosting",
         "headline": "The AI Labor Shift: Navigating Deterministic RLHF & Domain Validation",
@@ -53,6 +63,7 @@
     :root {
       --bg-canvas: #f8fafc;
       --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
       --bg-terminal: #090d16;
       --bg-terminal-card: #111726;
       --text-main: #0f172a;
@@ -60,6 +71,7 @@
       --text-terminal: #f8fafc;
       --text-terminal-muted: #94a3b8;
       --border-light: #e2e8f0;
+      --border-strong: #cbd5e1;
       --border-terminal: #1e293b;
       --brand-orange: #ff6a00;
       --brand-orange-hover: #e65c00;
@@ -68,9 +80,15 @@
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-mono: 'Space Mono', monospace;
       --max-w: 1140px;
+      --radius-card: 12px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     html { scroll-behavior: smooth; }
 
     body {
@@ -91,7 +109,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(248, 250, 252, 0.94);
+      background: rgba(248, 250, 252, 0.95);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border-light);
     }
@@ -169,7 +187,7 @@
     .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
 
     .feed-hero {
-      padding: 52px 0 32px;
+      padding: 48px 0 32px;
       border-bottom: 1px solid var(--border-light);
     }
 
@@ -191,7 +209,7 @@
     }
 
     .feed-hero h1 {
-      font-size: clamp(2rem, 3.8vw, 2.8rem);
+      font-size: clamp(2rem, 3.8vw, 2.75rem);
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.15;
@@ -204,7 +222,7 @@
       max-width: 720px;
     }
 
-    /* --- 2-COLUMN FORUM / KNOWLEDGE STREAM LAYOUT --- */
+    /* --- 2-COLUMN STREAM LAYOUT --- */
     .hub-layout {
       display: grid;
       grid-template-columns: 1fr 320px;
@@ -239,7 +257,7 @@
     }
 
     .tab-btn:hover {
-      border-color: #cbd5e1;
+      border-color: var(--border-strong);
       color: var(--text-main);
     }
 
@@ -253,21 +271,38 @@
     .feed-stream {
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 22px;
     }
 
     .feed-entry[hidden] {
       display: none !important;
     }
 
-    /* 1. Dated Call-Out / Pinned Announcement Block */
-    .callout-entry {
+    /* Unified Card Shell (Consistent Padding, Radius, Rhythm) */
+    .feed-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-card);
+      padding: 26px 28px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .feed-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 10px 26px -14px rgba(15, 23, 42, 0.12);
+    }
+
+    /* Dark Terminal Variant for Pinned Announcements & Utilities */
+    .feed-card.is-terminal {
       background: var(--bg-terminal);
       color: var(--text-terminal);
-      border: 1px solid var(--border-terminal);
+      border-color: var(--border-terminal);
       border-left: 4px solid var(--brand-orange);
-      border-radius: 12px;
-      padding: 24px 26px;
+    }
+
+    .feed-card.is-terminal:hover {
+      border-color: #334155;
+      border-left-color: var(--brand-orange);
     }
 
     .entry-meta {
@@ -289,71 +324,24 @@
     }
 
     .badge-pin { background: rgba(255, 106, 0, 0.18); color: var(--brand-orange); border: 1px solid rgba(255, 106, 0, 0.35); }
+    .badge-utility { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
     .badge-essay { background: #eef2ff; color: #3730a3; border: 1px solid #e0e7ff; }
     .badge-node { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
     .badge-media { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
 
-    .entry-date {
-      color: var(--text-muted);
-    }
+    .entry-date { color: var(--text-muted); }
+    .is-terminal .entry-date { color: var(--text-terminal-muted); }
 
-    .callout-entry .entry-date {
-      color: var(--text-terminal-muted);
-    }
-
-    .callout-entry h2 {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 10px;
-    }
-
-    .callout-entry p {
-      color: var(--text-terminal-muted);
-      font-size: 0.94rem;
-      margin-bottom: 14px;
-    }
-
-    .callout-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
-
-    .callout-actions a {
-      color: var(--brand-orange);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    /* 2. Standard Forum / Feed Card */
-    .post-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-light);
-      border-radius: 12px;
-      padding: 28px;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .post-card:hover {
-      border-color: #cbd5e1;
-      box-shadow: 0 10px 26px -14px rgba(15, 23, 42, 0.1);
-    }
-
-    .post-card h2 {
-      font-size: 1.4rem;
+    .feed-card h2 {
+      font-size: 1.35rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       line-height: 1.3;
       margin-bottom: 10px;
     }
 
-    .post-card h2 a:hover {
-      color: var(--brand-orange);
-    }
+    .is-terminal h2 { color: #ffffff; }
+    .feed-card h2 a:hover { color: var(--brand-orange); }
 
     .post-excerpt {
       color: var(--text-muted);
@@ -361,8 +349,21 @@
       margin-bottom: 18px;
     }
 
+    .is-terminal .post-excerpt {
+      color: var(--text-terminal-muted);
+    }
+
+    .post-excerpt code {
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #f8fafc;
+    }
+
     .post-keypoints {
-      background: #f8fafc;
+      background: var(--bg-canvas);
       border: 1px solid var(--border-light);
       border-radius: 8px;
       padding: 14px 18px;
@@ -376,6 +377,59 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn-read {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-terminal);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-read:hover {
+      background: var(--brand-orange);
+      color: #000000;
+    }
+
+    .btn-accent {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--brand-orange);
+      color: #000000;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 8px;
+      transition: opacity 0.2s ease;
+    }
+
+    .btn-accent:hover {
+      opacity: 0.92;
+    }
+
+    .link-inline {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--brand-orange);
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
     /* Responsive Media / Video / Diagram Embed Frame */
@@ -423,7 +477,7 @@
 
     /* Inline Expandable Thread Body for Nodes & Short Briefs */
     details.inline-thread {
-      margin-top: 12px;
+      margin-top: 4px;
       border-top: 1px solid var(--border-light);
       padding-top: 14px;
     }
@@ -459,25 +513,7 @@
       padding: 14px 18px;
       border-radius: 8px;
       border: 1px solid var(--border-terminal);
-    }
-
-    .btn-read {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--bg-terminal);
-      color: #ffffff;
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 10px 18px;
-      border-radius: 8px;
-      transition: all 0.2s ease;
-    }
-
-    .btn-read:hover {
-      background: var(--brand-orange);
-      color: #000000;
+      overflow-x: auto;
     }
 
     /* --- RIGHT SIDEBAR --- */
@@ -492,7 +528,7 @@
     .sidebar-box {
       background: var(--bg-surface);
       border: 1px solid var(--border-light);
-      border-radius: 12px;
+      border-radius: var(--radius-card);
       padding: 22px;
     }
 
@@ -504,7 +540,7 @@
 
     .sidebar-box h3 {
       font-family: var(--font-mono);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       margin-bottom: 10px;
@@ -560,8 +596,11 @@
       transition: opacity 0.2s ease;
     }
 
-    .sidebar-cta:hover {
-      opacity: 0.9;
+    .sidebar-cta:hover { opacity: 0.9; }
+
+    .sidebar-cta.secondary {
+      background: var(--bg-terminal);
+      color: #ffffff;
     }
 
     /* --- GLOBAL COMPLIANCE FOOTER --- */
@@ -646,47 +685,65 @@
     <!-- Hero Header -->
     <section class="feed-hero">
       <div class="container">
-        <span class="eyebrow">Knowledge Base &bull; Market Dispatches &bull; Changelogs</span>
+        <span class="eyebrow">Knowledge Base &bull; Utilities &bull; Market Dispatches</span>
         <h1>SonicBloom Research &amp; Updates Feed</h1>
         <p>
-          Dated market briefings, RLHF compensation analyses, technical evaluation frameworks, and directory changelogs published by the SonicBloom editorial desk.
+          Dated market briefings, interactive 1099 contractor utilities, RLHF compensation analyses, technical evaluation frameworks, and directory changelogs published by the SonicBloom editorial desk.
         </p>
       </div>
     </section>
 
     <div class="container">
       <div class="hub-layout">
-        <!-- LEFT COLUMN: CHRONOLOGICAL FEED & FORUM STREAM -->
+        <!-- LEFT COLUMN: CHRONOLOGICAL FEED & KNOWLEDGE STREAM -->
         <section aria-label="Updates Stream">
           <div class="feed-tabs" role="tablist" aria-label="Filter Updates by Type">
-            <button type="button" class="tab-btn active" data-filter="ALL">All Entries (5)</button>
-            <button type="button" class="tab-btn" data-filter="Announcement">Announcements</button>
-            <button type="button" class="tab-btn" data-filter="Research">Deep Research</button>
-            <button type="button" class="tab-btn" data-filter="Node">Technical Nodes</button>
-            <button type="button" class="tab-btn" data-filter="Media">Visual &amp; Media</button>
+            <button type="button" class="tab-btn active" data-filter="ALL" data-label="All Entries">All Entries</button>
+            <button type="button" class="tab-btn" data-filter="Utility" data-label="Utilities">Utilities</button>
+            <button type="button" class="tab-btn" data-filter="Announcement" data-label="Announcements">Announcements</button>
+            <button type="button" class="tab-btn" data-filter="Research" data-label="Deep Research">Deep Research</button>
+            <button type="button" class="tab-btn" data-filter="Node" data-label="Technical Nodes">Technical Nodes</button>
+            <button type="button" class="tab-btn" data-filter="Media" data-label="Visual & Media">Visual &amp; Media</button>
           </div>
 
           <div class="feed-stream">
 
-            <!-- ENTRY 1: Pinned Dated Call-Out Block (Announcement) -->
-            <article class="feed-entry callout-entry" data-category="Announcement" id="q4-2026-directory-release">
+            <!-- ENTRY 1: Interactive Utility (1099 Calculator) -->
+            <article class="feed-entry feed-card is-terminal" data-category="Utility" id="1099-rate-calculator">
+              <div class="entry-meta">
+                <span class="badge-type badge-utility">Interactive Utility</span>
+                <time class="entry-date" datetime="2026-12-12">Dec 12, 2026</time>
+                <span class="entry-date">&bull; 2026 Tax &amp; Rate Model</span>
+              </div>
+              <h2><a href="/updates/1099-ai-rate-calculator.html">1099 AI Contractor Net-Rate &amp; Tax Reserve Calculator (2026)</a></h2>
+              <p class="post-excerpt">
+                Published partner rates (<code>$25–$120+/hr</code>) represent gross independent contractor payouts before self-employment and income taxes. Model your 2026 quarterly IRS tax reserve, post-tax monthly take-home pay, and effective hourly return after unpaid screening hours.
+              </p>
+              <div class="card-actions">
+                <a href="/updates/1099-ai-rate-calculator.html" class="btn-accent">Launch Calculator &rarr;</a>
+                <a href="/labmatch/" class="link-inline">Match Your Track First &rarr;</a>
+              </div>
+            </article>
+
+            <!-- ENTRY 2: Pinned Dated Call-Out Block (Announcement) -->
+            <article class="feed-entry feed-card is-terminal" data-category="Announcement" id="q4-2026-directory-release">
               <div class="entry-meta">
                 <span class="badge-type badge-pin">Pinned Announcement</span>
                 <time class="entry-date" datetime="2026-11-11">Nov 11, 2026</time>
                 <span class="entry-date">&bull; Platform v3.0</span>
               </div>
               <h2>Unified Partner Labs Directory Live: Turing, Mercor &amp; Micro1</h2>
-              <p>
+              <p class="post-excerpt">
                 We have consolidated all domain-specific listings—covering Software &amp; Python Benchmarks, Clinical/RCM Healthcare Analytics, Quantitative Finance, and Multimodal Video—into a single filterable directory with verified experience bands (<code>0–1 yrs</code>, <code>2–5 yrs</code>, <code>5+ yrs</code>) and transparent partner disclosures.
               </p>
-              <div class="callout-actions">
-                <a href="/labs.html">Explore Partner Labs Directory &rarr;</a>
-                <a href="/labmatch/">Calibrate via LabMatch &rarr;</a>
+              <div class="card-actions">
+                <a href="/labs.html" class="link-inline">Explore Partner Labs Directory &rarr;</a>
+                <a href="/labmatch/" class="link-inline">Calibrate via LabMatch &rarr;</a>
               </div>
             </article>
 
-            <!-- ENTRY 2: Featured Long-Form Research Essay (Links to Standalone Post Template) -->
-            <article class="feed-entry post-card" data-category="Research">
+            <!-- ENTRY 3: Featured Long-Form Research Essay -->
+            <article class="feed-entry feed-card" data-category="Research">
               <div class="entry-meta">
                 <span class="badge-type badge-essay">Deep Research Report</span>
                 <time class="entry-date" datetime="2026-11-11">Nov 11, 2026</time>
@@ -703,11 +760,13 @@
                   <li><strong>Assessment Readiness:</strong> Practical preparation checklist for asynchronous AI technical interviews.</li>
                 </ul>
               </div>
-              <a href="/updates/ai-labor-shift.html" class="btn-read">Read Full Briefing &rarr;</a>
+              <div class="card-actions">
+                <a href="/updates/ai-labor-shift.html" class="btn-read">Read Full Briefing &rarr;</a>
+              </div>
             </article>
 
-            <!-- ENTRY 3: Rich Media / Architectural Diagram & Embed Showcase -->
-            <article class="feed-entry post-card" data-category="Media" id="multimodal-pipeline-briefing">
+            <!-- ENTRY 4: Rich Media / Architectural Diagram & Embed Showcase -->
+            <article class="feed-entry feed-card" data-category="Media" id="multimodal-pipeline-briefing">
               <div class="entry-meta">
                 <span class="badge-type badge-media">Visual Architecture Brief</span>
                 <time class="entry-date" datetime="2026-11-04">Nov 04, 2026</time>
@@ -718,18 +777,15 @@
                 Before frontier models ship to enterprise production, candidate outputs pass through three distinct human verification gates: prompt stress-testing, pairwise rubric scoring, and gold-standard rewrite synthesis.
               </p>
 
-              <!-- Responsive 16:9 Media Container (Supports SVG, Image, <video>, or YouTube/Loom <iframe>) -->
               <figure class="media-frame">
                 <div class="media-aspect-16x9">
                   <svg viewBox="0 0 800 420" width="100%" height="100%" role="img" aria-label="Three-stage Human-in-the-Loop AI Evaluation Pipeline Diagram">
                     <rect width="800" height="420" fill="#090d16"/>
-                    <!-- Grid lines -->
                     <g stroke="#1e293b" stroke-width="1">
                       <line x1="0" y1="84" x2="800" y2="84"/>
                       <line x1="0" y1="210" x2="800" y2="210"/>
                       <line x1="0" y1="336" x2="800" y2="336"/>
                     </g>
-                    <!-- Stage 1 -->
                     <rect x="45" y="130" width="205" height="160" rx="10" fill="#111726" stroke="#ff6a00" stroke-width="2"/>
                     <text x="65" y="165" fill="#ff6a00" font-family="monospace" font-size="13" font-weight="bold">STAGE 01 // PROMPTING</text>
                     <text x="65" y="198" fill="#f8fafc" font-family="sans-serif" font-size="16" font-weight="bold">Adversarial Edge Cases</text>
@@ -737,11 +793,9 @@
                     <text x="65" y="246" fill="#94a3b8" font-family="sans-serif" font-size="12">multi-step prompts that</text>
                     <text x="65" y="266" fill="#94a3b8" font-family="sans-serif" font-size="12">expose reasoning gaps.</text>
 
-                    <!-- Arrow 1 -->
                     <line x1="255" y1="210" x2="290" y2="210" stroke="#ff6a00" stroke-width="2"/>
                     <polygon points="290,204 302,210 290,216" fill="#ff6a00"/>
 
-                    <!-- Stage 2 -->
                     <rect x="305" y="130" width="205" height="160" rx="10" fill="#111726" stroke="#334155" stroke-width="2"/>
                     <text x="325" y="165" fill="#10b981" font-family="monospace" font-size="13" font-weight="bold">STAGE 02 // RUBRIC QA</text>
                     <text x="325" y="198" fill="#f8fafc" font-family="sans-serif" font-size="16" font-weight="bold">Pairwise Critique</text>
@@ -749,11 +803,9 @@
                     <text x="325" y="246" fill="#94a3b8" font-family="sans-serif" font-size="12">vs. Model B on factuality,</text>
                     <text x="325" y="266" fill="#94a3b8" font-family="sans-serif" font-size="12">code execution &amp; safety.</text>
 
-                    <!-- Arrow 2 -->
                     <line x1="515" y1="210" x2="550" y2="210" stroke="#10b981" stroke-width="2"/>
                     <polygon points="550,204 562,210 550,216" fill="#10b981"/>
 
-                    <!-- Stage 3 -->
                     <rect x="565" y="130" width="190" height="160" rx="10" fill="#111726" stroke="#10b981" stroke-width="2"/>
                     <text x="585" y="165" fill="#10b981" font-family="monospace" font-size="13" font-weight="bold">STAGE 03 // REWARD</text>
                     <text x="585" y="198" fill="#f8fafc" font-family="sans-serif" font-size="16" font-weight="bold">Gold Reference</text>
@@ -769,12 +821,12 @@
               </figure>
 
               <p class="post-excerpt" style="margin-bottom:0;">
-                Creative directors, cinematographers, and 3D generalists now apply this exact three-stage loop to video generation models—auditing frame continuity, lighting physics, and camera motion on platforms featured in our <a href="/labs.html?domain=Creative" style="color:var(--brand-orange);text-decoration:underline;">Creative &amp; Video Labs track</a>.
+                Creative directors, cinematographers, and 3D generalists now apply this exact three-stage loop to video generation models—auditing frame continuity, lighting physics, and camera motion on platforms featured in our <a href="/labs.html?domain=Creative" class="link-inline">Creative &amp; Video Labs track</a>.
               </p>
             </article>
 
-            <!-- ENTRY 4: Technical Node (~200w Expandable Knowledge Fragment) -->
-            <article class="feed-entry post-card" data-category="Node" id="node-logic-density">
+            <!-- ENTRY 5: Technical Node (~200w Expandable Knowledge Fragment) -->
+            <article class="feed-entry feed-card" data-category="Node" id="node-logic-density">
               <div class="entry-meta">
                 <span class="badge-type badge-node">Technical Node // 01</span>
                 <time class="entry-date" datetime="2026-10-22">Oct 22, 2026</time>
@@ -795,14 +847,14 @@
                     Logic_Density = (Verified_Essential_Tokens [T_E]) / (Total_Payload_Tokens [T_P])
                   </div>
                   <p>
-                    High-scoring contractor submissions strip out repetitive boilerplate, verify every intermediate calculation or unit test, and document concise failure reasons. You can test which cognitive evaluation track fits your workflow inside <a href="/labmatch/" style="color:var(--brand-orange);text-decoration:underline;">LabMatch</a>.
+                    High-scoring contractor submissions strip out repetitive boilerplate, verify every intermediate calculation or unit test, and document concise failure reasons. You can test which cognitive evaluation track fits your workflow inside <a href="/labmatch/" class="link-inline">LabMatch</a>.
                   </p>
                 </div>
               </details>
             </article>
 
-            <!-- ENTRY 5: Technical Node (~200w Expandable Knowledge Fragment) -->
-            <article class="feed-entry post-card" data-category="Node" id="node-semantic-pruning">
+            <!-- ENTRY 6: Technical Node (~200w Expandable Knowledge Fragment) -->
+            <article class="feed-entry feed-card" data-category="Node" id="node-semantic-pruning">
               <div class="entry-meta">
                 <span class="badge-type badge-node">Technical Node // 02</span>
                 <time class="entry-date" datetime="2026-10-09">Oct 09, 2026</time>
@@ -820,7 +872,7 @@
                     In regulated verticals—such as healthcare revenue-cycle analytics, GAAP accounting, and statutory legal research—a single hallucinated citation or misapplied billing code invalidates an entire reasoning chain. Semantic pruning refers to isolating the exact turn or clause where a model diverges from grounded source constraints.
                   </p>
                   <p>
-                    Partner platforms like Mercor and Micro1 recruit experienced practitioners (5+ years) specifically to pinpoint these divergence nodes and write grounded reference corrections. Compare current clinical, legal, and financial roles on <a href="/labs.html" style="color:var(--brand-orange);text-decoration:underline;">/labs.html</a>.
+                    Partner platforms like Mercor and Micro1 recruit experienced practitioners (5+ years) specifically to pinpoint these divergence nodes and write grounded reference corrections. Compare current clinical, legal, and financial roles on <a href="/labs.html" class="link-inline">/labs.html</a>.
                   </p>
                 </div>
               </details>
@@ -832,7 +884,7 @@
         <!-- RIGHT SIDEBAR: RATE PULSE & DIAGNOSTIC GATEWAY -->
         <aside class="feed-sidebar" aria-label="Market Snapshot and Tools">
           <div class="sidebar-box dark">
-            <h3>⚡ LabMatch Calibration</h3>
+            <h3>LabMatch Calibration</h3>
             <p>
               Map your domain background and cognitive review style to active Turing, Mercor, and Micro1 tracks in under 60 seconds.
             </p>
@@ -840,8 +892,16 @@
           </div>
 
           <div class="sidebar-box">
+            <h3>1099 Net-Rate Estimator</h3>
+            <p>
+              Model 2026 federal self-employment taxes, quarterly IRS reserves, and effective hourly take-home pay.
+            </p>
+            <a href="/updates/1099-ai-rate-calculator.html" class="sidebar-cta secondary">Open Tax Calculator &rarr;</a>
+          </div>
+
+          <div class="sidebar-box">
             <h3>Published Rate Snapshot*</h3>
-            <p>Representative contractor bands currently indexed in <a href="/labs.html" style="color:var(--brand-orange);text-decoration:underline;">Partner Labs</a>:</p>
+            <p>Representative contractor bands currently indexed in <a href="/labs.html" class="link-inline">Partner Labs</a>:</p>
             <ul class="sidebar-list">
               <li><span>Clinical / RCM</span> <span class="mono">$65–$120/hr</span></li>
               <li><span>Software / Python</span> <span class="mono">$45–$95/hr</span></li>
@@ -857,7 +917,7 @@
           <div class="sidebar-box">
             <h3>Editorial Submissions</h3>
             <p style="margin-bottom:0;">
-              Spot an outdated partner rate or want to share an anonymous lab onboarding report? <a href="mailto:z159637@outlook.com" style="color:var(--brand-orange);text-decoration:underline;">Email us</a>.
+              Spot an outdated partner rate or want to share an anonymous lab onboarding report? <a href="mailto:z159637@outlook.com" class="link-inline">Email us</a>.
             </p>
           </div>
         </aside>
@@ -907,11 +967,21 @@
     </div>
   </footer>
 
-  <!-- Vanilla JS Category Tab Filter -->
+  <!-- Vanilla JS Category Tab Filter with Automatic Counts -->
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
       var entries = Array.prototype.slice.call(document.querySelectorAll('.feed-entry'));
+
+      // Auto-populate entry counts on filter pills
+      tabs.forEach(function (btn) {
+        var filter = btn.getAttribute('data-filter');
+        var baseLabel = btn.getAttribute('data-label') || btn.textContent;
+        var count = filter === 'ALL'
+          ? entries.length
+          : entries.filter(function (e) { return e.getAttribute('data-category') === filter; }).length;
+        btn.textContent = baseLabel + ' (' + count + ')';
+      });
 
       tabs.forEach(function (btn) {
         btn.addEventListener('click', function () {
