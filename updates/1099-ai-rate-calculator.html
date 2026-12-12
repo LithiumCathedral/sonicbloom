@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1099 AI Contractor Net-Rate &amp; Tax Reserve Calculator (2026) | SonicBloom</title>
+  <meta name="description" content="Calculate your post-tax hourly rate, 2026 IRS quarterly tax reserve, and net take-home pay across remote AI training and RLHF specialist tracks.">
+  <link rel="canonical" href="https://sonicbloom.dev/updates/1099-ai-rate-calculator.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="1099 AI Contractor Net-Rate &amp; Tax Reserve Calculator (2026) | SonicBloom">
+  <meta property="og:description" content="Model your post-tax hourly rate, quarterly IRS tax reserve, and unpaid screening ramp-up across specialized AI training tracks.">
+  <meta property="og:url" content="https://sonicbloom.dev/updates/1099-ai-rate-calculator.html">
+  <meta property="og:site_name" content="SonicBloom">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-10932384149"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'AW-10932384149');
+  </script>
+
+  <!-- Article Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "1099 AI Contractor Net-Rate & Tax Reserve Calculator (2026)",
+    "description": "Interactive client-side calculator modeling 2026 federal self-employment taxes, quarterly estimated tax reserves, and effective net hourly rates for independent AI evaluators.",
+    "datePublished": "2026-12-12",
+    "dateModified": "2026-12-12",
+    "author": {
+      "@type": "Organization",
+      "name": "SonicBloom",
+      "url": "https://sonicbloom.dev/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "SonicBloom",
+      "url": "https://sonicbloom.dev/"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://sonicbloom.dev/updates/1099-ai-rate-calculator.html"
+    }
+  }
+  </script>
+
+  <!-- FAQPage Structured Data (Two-Place Rule: Matches Visible FAQ Below) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much should 1099 AI trainers set aside for taxes in 2026?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most US-based 1099 AI evaluators typically set aside 22% to 30% of net contractor earnings to cover the 15.3% federal self-employment tax (applied to 92.35% of net profit) plus federal and state income taxes, after accounting for the 2026 standard deduction ($16,100 single) and the 20% QBI deduction."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are AI training platforms like Turing, Mercor, and Micro1 W-2 or 1099?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Remote AI evaluation and RLHF contracts indexed on SonicBloom are generally independent contractor engagements (1099-NEC for US workers or local self-employed equivalents globally), meaning platforms do not withhold income or payroll taxes from hourly payouts."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does unpaid vetting time lower my true hourly rate?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Domain assessments, rubric calibration tests, and onboarding modules are usually unpaid prior to project assignment. Dividing net monthly earnings by total hours worked (billable hours plus unpaid prep) reveals your realistic effective hourly return."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #0d0d10;
+      --surface-alt: #121216;
+      --input-bg: #18181b;
+      --border: #27272a;
+      --border-strong: #3f3f46;
+      --text: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --text-dim: #71717a;
+      --accent: #fb923c;
+      --emerald: #34d399;
+      --cyan: #38bdf8;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Global 5-Page Header */
+    .sb-nav {
+      border-bottom: 1px solid var(--border);
+      background: rgba(9, 9, 11, 0.95);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .sb-nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .sb-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text);
+      letter-spacing: 0.04em;
+      text-decoration: none;
+    }
+    .sb-brand:hover { text-decoration: none; }
+    .sb-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+    .sb-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.15rem;
+      font-size: 0.88rem;
+    }
+    .sb-links a {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .sb-links a:hover,
+    .sb-links a[aria-current="page"] {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    /* Main Container */
+    .sb-main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 2.25rem 1.25rem 3.5rem;
+    }
+
+    .sb-breadcrumb {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      margin-bottom: 1.25rem;
+    }
+    .sb-breadcrumb a { color: var(--text-muted); }
+
+    .sb-tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: rgba(251, 146, 60, 0.1);
+      border: 1px solid rgba(251, 146, 60, 0.28);
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: clamp(1.65rem, 3.5vw, 2.25rem);
+      line-height: 1.2;
+      margin: 0 0 0.75rem;
+      letter-spacing: -0.02em;
+    }
+
+    .sb-lead {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin: 0 0 1.75rem;
+    }
+
+    /* Calculator Widget */
+    .calc-card {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin: 1.5rem 0 2rem;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .calc-field label {
+      display: block;
+      font-size: 0.78rem;
+      font-family: var(--mono);
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .calc-field select,
+    .calc-field input {
+      width: 100%;
+      padding: 0.6rem 0.7rem;
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+
+    .calc-field select:focus,
+    .calc-field input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 0.85rem;
+      padding: 1.1rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .metric-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .metric-val {
+      font-family: var(--mono);
+      font-size: 1.38rem;
+      font-weight: 700;
+    }
+
+    .breakdown-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 0.85rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .cta-box {
+      margin-top: 1.25rem;
+      padding: 1rem 1.1rem;
+      background: var(--input-bg);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .cta-text {
+      font-size: 0.9rem;
+      color: #e4e4e7;
+      max-width: 520px;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      padding: 0.58rem 1.05rem;
+      background: var(--accent);
+      color: #09090b;
+      font-weight: 700;
+      font-size: 0.85rem;
+      border-radius: 6px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .cta-btn:hover {
+      opacity: 0.92;
+      text-decoration: none;
+    }
+
+    .calc-footnote {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      margin: 0.9rem 0 0;
+      line-height: 1.5;
+    }
+
+    /* Editorial & FAQ */
+    h2 {
+      font-size: 1.25rem;
+      margin: 2rem 0 0.85rem;
+      letter-spacing: -0.01em;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+      margin-bottom: 0.75rem;
+    }
+    .faq-item summary {
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .faq-item p {
+      margin: 0.65rem 0 0;
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    /* Compliance Footer */
+    .sb-footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.25rem;
+      color: var(--text-dim);
+      font-size: 0.8rem;
+    }
+    .sb-footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .sb-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .sb-footer-links a { color: var(--text-muted); }
+  </style>
+</head>
+<body>
+
+  <header class="sb-nav">
+    <div class="sb-nav-inner">
+      <a href="/" class="sb-brand">
+        <span class="sb-dot" aria-hidden="true"></span>
+        <span>SONICBLOOM</span>
+      </a>
+      <nav class="sb-links" aria-label="Primary Navigation">
+        <a href="/">Home</a>
+        <a href="/labs/">Labs</a>
+        <a href="/labmatch/">LabMatch</a>
+        <a href="/updates/" aria-current="page">Updates</a>
+        <a href="/about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="sb-main">
+    <div class="sb-breadcrumb">
+      <a href="/updates/">Updates</a> / <span>1099-ai-rate-calculator</span>
+    </div>
+
+    <article>
+      <header>
+        <span class="sb-tag">Interactive Utility // 2026 Compensation</span>
+        <h1>1099 AI Contractor Net-Rate &amp; Tax Reserve Calculator</h1>
+        <p class="sb-lead">
+          Published partner rates ($25–$120+/hr) reflect gross independent contractor payouts before self-employment and income taxes. Model your 2026 quarterly reserve, post-tax monthly take-home pay, and effective hourly return after unpaid screening hours.
+        </p>
+      </header>
+
+      <section class="calc-card" aria-label="1099 AI Contractor Calculator">
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label for="calc-track">LabMatch Specialty Track</label>
+            <select id="calc-track">
+              <option value="95|mercor">Healthcare &amp; Medicine ($80–$120/hr)</option>
+              <option value="85|mercor">Science &amp; Biology ($65–$110/hr)</option>
+              <option value="75|micro1">PR, Comms &amp; Audio ($60–$100/hr)</option>
+              <option value="70|mercor">Finance &amp; Accounting ($55–$95/hr)</option>
+              <option value="65|micro1">Art, Video &amp; Design ($40–$90/hr)</option>
+              <option value="60|turing" selected>Coding &amp; Tech ($45–$75/hr)</option>
+              <option value="60|turing">Data &amp; Numbers ($45–$80/hr)</option>
+              <option value="55|mercor">Law &amp; Rules ($45–$75/hr)</option>
+              <option value="40|micro1">Writing &amp; Research ($30–$50/hr)</option>
+              <option value="32|turing">Everyday Business Ops ($25–$45/hr)</option>
+            </select>
+          </div>
+
+          <div class="calc-field">
+            <label for="calc-rate">Gross Hourly Rate ($/hr)</label>
+            <input id="calc-rate" type="number" min="15" max="350" step="1" value="60">
+          </div>
+
+          <div class="calc-field">
+            <label for="calc-hours">Billable Hours / Week</label>
+            <input id="calc-hours" type="number" min="1" max="60" step="1" value="20">
+          </div>
+
+          <div class="calc-field">
+            <label for="calc-status">2026 Filing Status</label>
+            <select id="calc-status">
+              <option value="single" selected>Single ($16,100 Std. Ded.)</option>
+              <option value="
