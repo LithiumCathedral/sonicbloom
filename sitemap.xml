@@ -54,9 +54,12 @@
     <changefreq>monthly</changefreq>
     <priority>0.50</priority>
   </url>
-  <url>
+
+<url>
   <loc>https://sonicbloom.dev/updates/1099-ai-rate-calculator.html</loc>
   <lastmod>2026-12-12</lastmod>
   <priority>0.8</priority>
 </url>
+
+  
 </urlset>
